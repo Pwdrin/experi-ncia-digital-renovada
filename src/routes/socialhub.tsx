@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { WorkspaceIntro } from '@/components/clinic-layout';
+export const Route=createFileRoute('/socialhub')({head:()=>({meta:[{title:'SocialHub | Encanto Digital'},{name:'description',content:'Explore a demonstração dos eventos de comunicação e acompanhamento do paciente.'},{property:'og:title',content:'SocialHub | Encanto Digital'},{property:'og:description',content:'Demonstração da conexão entre cuidado e comunicação.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:()=> <WorkspaceIntro title="Cuidado que conecta" subtitle="Explore os eventos do SocialHub. As mensagens nesta versão são demonstrativas."/>});

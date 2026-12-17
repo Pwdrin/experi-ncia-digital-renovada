@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+
+## App architecture
+- Keep the imported clinical demo isolated in `src/legacy/clinical.html`, with a validated same-origin message bridge to the React shell, to preserve its existing behavior during presentation changes.
+- Use TanStack routes for primary navigation and keep the clinical frame mounted in the shared layout so navigating does not interrupt the current patient session.

@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Encanto Digital — Prontuário Estético Inteligente + SocialHub</title>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+
+  <style>
+    :root {
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --grad-signature: linear-gradient(135deg, #843356 0%, #C47D5B 55%, #E3B091 100%);
+    }
+
+    html {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FBF7F5;
+      color: #2B1F24;
+      scroll-behavior: smooth;
+    }
+
+    /* Acessibilidade: Modo Leitura Idoso */
+    html.senior-mode {
+      font-size: 19px;
+    }
+    html.senior-mode .touch-lg {
+      padding-top: 0.95rem !important;
+      padding-bottom: 0.95rem !important;
+      font-size: 1.05rem !important;
+    }
+
+    .bg-signature {
+      background: var(--grad-signature);
+    }
+
+    .text-signature {
+      background: var(--grad-signature);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .luxury-card {
+      background: #FFFFFF;
+      border: 1px solid #EFE2DD;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 20px -4px rgba(99, 32, 60, 0.05);
+      transition: transform 0.28s var(--ease-luxury), box-shadow 0.28s var(--ease-luxury), border-color 0.28s var(--ease-luxury);
+    }
+
+    .luxury-btn {
+      transition: all 0.24s var(--ease-luxury);
+    }
+    .luxury-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Canvas interativo compatível com touch/caneta/mouse */
+    .draw-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Fundo WhatsApp no simulador */
+    .wa-wallpaper {
+      background-color: #EFEAE2;
+      background-image: radial-gradient(#d8cfc4 0.8px, transparent 0.8px);
+      background-size: 16px 16px;
+    }
+
+    /* Animação suave de entrada */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-panel {
+      animation: fadeSlideUp 0.32s var(--ease-luxury);
+    }
+
+    /* Comparador Antes/Depois */
+    .compare-wrap {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    /* Scrollbar refinada */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #E4D0D8; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C47D5B; }
+
+    /* Impressão A4 limpa */
+    #printSheet { display: none; }
+    @media print {
+      body > *:not(#printSheet) { display: none !important; }
+      #printSheet {
+        display: block !important;
+        background: #FFFFFF !important;
+        color: #1A1416 !important;
+        padding: 10mm 12mm !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-size: 10.5pt !important;
+        line-height: 1.5 !important;
+      }
+      @page { margin: 10mm; size: A4; }
+    }
+  </style>
+<link rel="stylesheet" href="__APP_CSS__" /><style>
+html,body{background:#f8f9fb;color:#32363e;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px}body>header{display:none!important}#clinicView{padding:0 0 24px;max-width:none}#clinicView>nav{border-radius:12px;padding:6px;box-shadow:none;margin-bottom:24px;gap:4px}.luxury-card{border:1px solid #e9e8ed;border-radius:14px;box-shadow:none;padding:24px}.luxury-card:hover{transform:none}.luxury-btn{border-radius:8px;box-shadow:none}input,select,textarea{min-height:40px;border-radius:8px!important;outline:none}input:focus,select:focus,textarea:focus{border-color:#884865!important;box-shadow:0 0 0 3px #88486515}h2.font-serif{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;letter-spacing:-.4px;font-weight:600}.bg-signature{background:#864360}.text-signature{background:none;color:#864360;-webkit-text-fill-color:currentColor}.main-tab{min-height:44px;border-radius:8px!important}.main-tab>span:first-child:empty{display:none}#btnResetDemo{display:none}#patientAvatar{border-radius:50%;background:#f4e6ec;color:#864360;box-shadow:none}#patientSelector{max-width:100%;font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:600}#patientMetaRow{font-size:12px}#panel-socialhub>div:first-child:before{content:'Ambiente demonstrativo · não envia mensagens reais';display:block;padding:12px;border-radius:8px;background:#fbf3e5;color:#876538;margin-bottom:18px}button:focus-visible{outline:2px solid #864360;outline-offset:3px}#clientView{padding:20px}.draw-canvas{border-radius:8px}html.senior-mode{font-size:18px} @media(max-width:640px){.luxury-card{padding:16px}#patientSelector{font-size:16px}#clinicView>nav{display:flex;overflow-x:auto}.main-tab{flex:0 0 auto;padding:10px 14px!important}#clinicView{padding:0} }
+</style></head>
+<body class="bg-pearl text-[#2B1F24] antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== CABEÇALHO GLOBAL ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-warmborder shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo Autoral Encanto + Badge RT -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-plum-50 border border-warmborder flex items-center justify-center shadow-sm shrink-0">
+          <!-- Logo SVG Autoral: Ondas fluidas em Ameixa & Rose Gold -->
+          <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="encPlum" x1="8" y1="6" x2="26" y2="42" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#63203C"/>
+                <stop offset="0.55" stop-color="#843356"/>
+                <stop offset="1" stop-color="#C47D5B"/>
+              </linearGradient>
+              <linearGradient id="encRose" x1="22" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#C47D5B"/>
+                <stop offset="1" stop-color="#E3B091"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 6C11 13 9 20 14 27C18 32 19 37 16 42C24 38 26 30 22 23C18 17 19 11 24 6C21 5 19 5.5 18 6Z" fill="url(#encPlum)"/>
+            <path d="M29 10C24 16 24 22 28 28C31 32 30 37 26 41C34 38 37 31 34 24C31 18 31 14 35 9C33 8.5 30.5 9 29 10Z" fill="url(#encRose)"/>
+            <path d="M37 14C39.5 19 39.5 26 36 33" stroke="#C47D5B" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-logo text-lg sm:text-xl font-bold tracking-[0.18em] text-signature leading-none">ENCANTO</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-plum-600 bg-plum-50 border border-plum-100 px-2 py-0.5 rounded-full">
+              Prontuário Digital
+            </span>
+          </div>
+          <p class="text-[11px] text-gray-500 font-medium mt-0.5">
+            RT: Dra. Rafaella Beatriz · <strong class="text-plum-700">CRBM-1 48766</strong> · Tatuapé/SP
+          </p>
+        </div>
+      </div>
+
+      <!-- Controles de Operação -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Alternador Modo Clínica / Modo Link Cliente -->
+        <div class="inline-flex rounded-xl bg-plum-50 p-1 border border-warmborder">
+          <button id="btnModeClinic" type="button" class="luxury-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-plum-600 text-white shadow-sm">
+            Modo Clínica (Tablet)
+          </button>
+          <button id="btnModeClient" type="button" class="luxury-btn px-3 py-1.5 rounded-lg text-xs font-bold text-plum-700 hover:bg-plum-100">
+            Link Cliente (WhatsApp)
+          </button>
+        </div>
+
+        <!-- Profissional Logada -->
+        <div id="profSelectWrap" class="flex items-center gap-1.5 bg-white border border-warmborder rounded-xl px-2.5 py-1.5 shadow-sm">
+          <svg class="w-4 h-4 text-plum-600 shrink-0" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="4" fill="#F4DEE8" stroke="#7D2E4F" stroke-width="1.8"/>
+            <path d="M5 20C5 16.686 8.134 14 12 14C15.866 14 19 16.686 19 20" stroke="#7D2E4F" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <select id="loggedProfSelect" aria-label="Profissional logada" class="text-xs font-bold text-plum-800 bg-transparent focus:outline-none cursor-pointer">
+            <option value="Dra. Rafaella Beatriz (CRBM-1 48766)">Dra. Rafaella Beatriz (RT)</option>
+            <option value="Carol Valino">Carol Valino</option>
+            <option value="Mariana">Mariana</option>
+            <option value="Aline">Aline</option>
+            <option value="Juliana">Juliana</option>
+          </select>
+        </div>
+
+        <!-- Modo Leitura Idoso -->
+        <button id="btnSeniorMode" type="button" aria-pressed="false"
+          class="luxury-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-rosegold-100 border border-rosegold-300/60 text-plum-800 hover:bg-rosegold-300/30">
+          <span class="font-extrabold">Aa+</span>
+          <span class="hidden md:inline">Modo Leitura Idoso</span>
+        </button>
+
+        <!-- Botão Gaveta SocialHub -->
+        <button id="btnOpenSocialHub" type="button"
+          class="luxury-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-signature text-white shadow-glow hover:opacity-95">
+          <span> SocialHub</span>
+          <span id="shBadgeCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-plum-700 text-[11px] font-extrabold">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MODO 1: CLÍNICA (TABLET / DESKTOP) ==================== -->
+  <main id="clinicView" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 space-y-5">
+
+    <!-- CARD HEADER DA PACIENTE + ALERTAS MÉDICOS -->
+    <section class="luxury-card p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div id="patientAvatar" class="w-14 h-14 rounded-2xl bg-signature text-white font-serif font-bold text-2xl flex items-center justify-center shadow-glow shrink-0">
+            EC
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="patientSelector" aria-label="Selecionar paciente"
+                class="bg-plum-50 border border-plum-200 text-plum-800 font-extrabold text-sm sm:text-base rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-plum-500 cursor-pointer">
+              </select>
+              <button id="btnNewPatient" type="button"
+                class="luxury-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-plum-200 text-plum-700 hover:bg-plum-50">
+                + Nova Paciente
+              </button>
+              <span id="patientStatusPill" class="px-2.5 py-1 rounded-full text-xs font-bold"></span>
+            </div>
+            <div id="patientMetaRow" class="flex items-center flex-wrap gap-x-3 gap-y-1 text-xs sm:text-sm text-gray-600"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btnCopyWaLink" type="button"
+            class="luxury-btn touch-lg px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">
+             Copiar Link WhatsApp
+          </button>
+          <button id="btnResetDemo" type="button"
+            class="luxury-btn px-3 py-2.5 rounded-2xl text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200" title="Restaurar pacientes de demonstração">
+            ↺ Restaurar Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- TARJAS AUTOMÁTICAS DE ALERTA MÉDICO -->
+      <div id="medicalAlertsContainer" class="flex flex-wrap items-center gap-2"></div>
+    </section>
+
+    <!-- NAVEGAÇÃO EM 6 ABAS -->
+    <nav class="bg-white rounded-2xl border border-warmborder p-1.5 shadow-card grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5" role="tablist">
+      <button type="button" data-tab="anamnese" class="main-tab touch-lg px-2.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+        <span></span><span>1. Anamnese</span>
+      </button>
+      <button type="button" data-tab="avaliacao" class="main-tab touch-lg px-2.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+        <span></span><span>2. Avaliação &amp; Termos</span>
+      </button>
+      <button type="button" data-tab="sessoes" class="main-tab touch-lg px-2.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+        <span></span><span>3. Sessões &amp; Protocolo</span>
+      </button>
+      <button type="button" data-tab="mapas" class="main-tab touch-lg px-2.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+        <span></span><span>4. Mapas &amp; Fotos</span>
+      </button>
+      <button type="button" data-tab="auditoria" class="main-tab touch-lg px-2.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+        <span></span><span>5. Auditoria</span>
+      </button>
+      <button type="button" data-tab="socialhub" class="main-tab touch-lg px-2.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+        <span></span><span>6. SocialHub</span>
+      </button>
+    </nav>
+
+    <!-- ==================== ABA 1: FICHAS DE ANAMNESE (3 FICHAS) ==================== -->
+    <section id="panel-anamnese" class="tab-panel animate-panel space-y-5">
+      <!-- Seletor das 3 Fichas Reais -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-ficha="vasinhos" class="ficha-tab luxury-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border">
+          Ficha A · Vasinhos (LIP &amp; Glicose)
+        </button>
+        <button type="button" data-ficha="facial" class="ficha-tab luxury-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border">
+          Ficha B · Facial Full Face (Herus 4D / Botox)
+        </button>
+        <button type="button" data-ficha="corporal" class="ficha-tab luxury-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border">
+          Ficha C · Corporal (Criolipólise &amp; Glúteos)
+        </button>
+      </div>
+
+      <!-- Dados Cadastrais -->
+      <div class="luxury-card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2 border-b border-warmborder pb-3">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-plum-800">Dados Cadastrais</h2>
+            <p class="text-xs text-gray-500">Compartilhados entre todas as fichas da paciente</p>
+          </div>
+          <button id="btnSaveCadastro" type="button" class="luxury-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-plum-600 text-white hover:bg-plum-700">
+            Salvar Cadastro
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Controle</label>
+            <input id="cad_controle" type="text" class="w-full rounded-xl border border-warmborder bg-pearl/60 px-3 py-2 font-bold text-plum-700" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Nome Completo</label>
+            <input id="cad_nome" type="text" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Idade</label>
+            <input id="cad_idade" type="number" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Data Nasc.</label>
+            <input id="cad_nasc" type="text" placeholder="DD/MM/AAAA" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">CPF</label>
+            <input id="cad_cpf" type="text" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Profissão</label>
+            <input id="cad_profissao" type="text" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Estado Civil</label>
+            <input id="cad_estadoCivil" type="text" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Endereço</label>
+            <input id="cad_endereco" type="text" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Nº</label>
+            <input id="cad_numero" type="text" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Bairro</label>
+            <input id="cad_bairro" type="text" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">CEP</label>
+            <input id="cad_cep" type="text" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Cidade</label>
+            <input id="cad_cidade" type="text" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Celular (WhatsApp)</label>
+            <input id="cad_celular" type="text" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">E-mail</label>
+            <input id="cad_email" type="email" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Histórico Clínico Dinâmico da Ficha -->
+      <div class="luxury-card p-5 sm:p-6 space-y-4">
+        <div class="border-b border-warmborder pb-3">
+          <h2 id="fichaTitleHeading" class="font-serif text-xl sm:text-2xl font-bold text-plum-800">Histórico Clínico</h2>
+          <p class="text-xs text-gray-500 mt-0.5">Toque em SIM ou NÃO. Contraindicações marcadas como SIM acendem automaticamente as tarjas de alerta no topo.</p>
+        </div>
+        <div id="fichaQuestionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <!-- Campos texto abertos específicos da ficha -->
+        <div id="fichaOpenFields" class="space-y-3 pt-2"></div>
+
+        <!-- Avaliação Clínica da Dra. (Vasinhos ou Corporal) -->
+        <div id="fichaDraEvalBlock" class="pt-3 border-t border-warmborder space-y-3">
+          <h3 class="text-sm font-extrabold text-plum-800">Avaliação Clínica (Dra. irá avaliar)</h3>
+          <div id="fichaDraEvalGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Assinatura da Anamnese -->
+      <div class="luxury-card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-plum-800">Termo de Responsabilidade &amp; Assinatura</h3>
+            <p id="anamneseTermSubtitle" class="text-xs text-gray-500"></p>
+          </div>
+          <button id="btnClearAnamneseSig" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200">
+            Limpar Quadro
+          </button>
+        </div>
+
+        <div id="anamneseSavedSigBox" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-extrabold text-emerald-800"> Anamnese Assinada Digitalmente</p>
+            <p id="anamneseSavedSigMeta" class="text-xs text-emerald-700 mt-0.5"></p>
+          </div>
+          <img id="anamneseSavedSigImg" alt="Assinatura" class="h-14 bg-white rounded-xl border border-emerald-200 px-3 py-1" />
+        </div>
+
+        <div class="relative rounded-2xl border-2 border-dashed border-plum-300 bg-white overflow-hidden">
+          <canvas id="anamneseSigCanvas" class="draw-canvas w-full h-40 block"></canvas>
+          <div class="pointer-events-none absolute bottom-6 left-8 right-8 border-b border-gray-300"></div>
+          <p class="pointer-events-none absolute bottom-1.5 inset-x-0 text-center text-xs text-gray-400 font-semibold">
+            Assinatura do Cliente ou Responsável (toque ou mouse)
+          </p>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="btnSaveAnamneseSig" type="button"
+            class="luxury-btn touch-lg px-6 py-3 rounded-2xl text-sm font-extrabold bg-signature text-white shadow-glow">
+            Salvar Anamnese &amp; Assinar
+          </button>
+        </div>
+      </div>
+
+      <!-- Atualização de Ficha (Retornos) -->
+      <div class="luxury-card p-5 sm:p-6 space-y-3">
+        <h3 class="font-serif text-xl font-bold text-plum-800">Atualização de Ficha (Retornos)</h3>
+        <p class="text-xs text-gray-500">Adicione observações datadas de retorno sem sobrescrever a anamnese original.</p>
+        <form id="formFichaReturn" class="flex flex-col sm:flex-row gap-2">
+          <input id="inputFichaReturn" type="text" required placeholder="Ex.: Retorno 30 dias — iniciou novo medicamento ou exposição solar..."
+            class="flex-1 rounded-xl border border-warmborder px-4 py-2.5 text-sm focus:ring-2 focus:ring-plum-500 focus:outline-none" />
+          <button type="submit" class="luxury-btn touch-lg px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-plum-600 text-white hover:bg-plum-700">
+            + Registrar Atualização
+          </button>
+        </form>
+        <div id="fichaReturnsList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: AVALIAÇÃO, ORÇAMENTO & TERMOS ==================== -->
+    <section id="panel-avaliacao" class="tab-panel hidden animate-panel space-y-5">
+      <!-- Bloco Avaliação + Orçamento -->
+      <div class="luxury-card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2 border-b border-warmborder pb-3">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-plum-800">Avaliação Clínica &amp; Orçamento</h2>
+            <p class="text-xs text-gray-500">Adaptado automaticamente à ficha ativa da paciente</p>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <button id="btnSaveEval" type="button" class="luxury-btn px-4 py-2 rounded-xl text-xs font-bold bg-plum-50 text-plum-700 border border-plum-200 hover:bg-plum-100">
+              Salvar Avaliação
+            </button>
+            <button id="btnPrintBudget" type="button" class="luxury-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-plum-600 text-white hover:bg-plum-700 shadow-sm">
+               Imprimir Orçamento (A4)
+            </button>
+          </div>
+        </div>
+
+        <!-- Campos Vasinhos / Corporal -->
+        <div id="evalStandardBlock" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Já realizou o procedimento antes?</label>
+            <select id="eval_before" class="w-full rounded-xl border border-warmborder px-3 py-2.5">
+              <option value="SIM">SIM</option>
+              <option value="NÃO">NÃO</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Faz quanto tempo da última aplicação?</label>
+            <input id="eval_when" type="text" placeholder="Ex.: 1 ano" class="w-full rounded-xl border border-warmborder px-3 py-2.5" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-gray-600 mb-1">Avaliação</label>
+            <textarea id="eval_text" rows="3" class="w-full rounded-xl border border-warmborder px-3 py-2"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Reavaliação</label>
+            <textarea id="eval_reeval" rows="2" class="w-full rounded-xl border border-warmborder px-3 py-2"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Outros Procedimentos</label>
+            <textarea id="eval_others" rows="2" class="w-full rounded-xl border border-warmborder px-3 py-2"></textarea>
+          </div>
+        </div>
+
+        <!-- Campos Facial Full Face (Fiel à pág. 4 do PDF) -->
+        <div id="evalFacialBlock" class="hidden space-y-4 bg-plum-50/40 p-4 rounded-2xl border border-plum-100 text-sm">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-plum-700">Avaliação Facial — Seleção de Protocolos</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-3.5 rounded-xl border border-warmborder space-y-2">
+              <p class="text-xs font-extrabold text-plum-800">HERUS 4D</p>
+              <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="facial-cb accent-plum-600 w-4 h-4" value="HERUS: Full Face" /> Full Face</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="facial-cb accent-plum-600 w-4 h-4" value="HERUS: Papada" /> Papada</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="facial-cb accent-plum-600 w-4 h-4" value="HERUS: Pescoço" /> Pescoço</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="facial-cb accent-plum-600 w-4 h-4" value="HERUS: Outras áreas" /> Outras áreas</label>
+              </div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-warmborder space-y-2">
+              <p class="text-xs font-extrabold text-plum-800">BIOESTIMULADOR</p>
+              <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="facial-cb accent-plum-600 w-4 h-4" value="BIO: Radiesse" /> Radiesse</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="facial-cb accent-plum-600 w-4 h-4" value="BIO: Sculptra" /> Sculptra</label>
+              </div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-warmborder space-y-2">
+              <p class="text-xs font-extrabold text-plum-800">TOXINA BOTULÍNICA</p>
+              <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="facial-cb accent-plum-600 w-4 h-4" value="BOTOX: Terço Superior" /> Terço Superior</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="facial-cb accent-plum-600 w-4 h-4" value="BOTOX: Outras áreas" /> Outras áreas</label>
+              </div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-warmborder space-y-2">
+              <p class="text-xs font-extrabold text-plum-800">PREENCHIMENTO</p>
+              <div class="flex flex-wrap gap-3 text-xs font-semibold mb-1.5">
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="facial-cb accent-plum-600 w-4 h-4" value="PREENCH: Gel" /> Gel</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="facial-cb accent-plum-600 w-4 h-4" value="PREENCH: Lyft" /> Lyft</label>
+              </div>
+              <input id="eval_facial_qty" type="text" placeholder="Quantidade (ml) / Outros..." class="w-full rounded-lg border border-warmborder px-2.5 py-1.5 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Proposta / Orçamento -->
+        <div class="pt-2 border-t border-warmborder">
+          <label class="block text-xs font-extrabold uppercase text-plum-700 mb-1">Orçamento / Proposta Comercial (para impressão)</label>
+          <textarea id="eval_budget" rows="3" placeholder="Ex.: 9 sessões Laser LIP + 5 sessões Glicose — R$ 745,00 em até 5x de R$ 149,00"
+            class="w-full rounded-xl border border-plum-200 bg-plum-50/30 px-3.5 py-2.5 text-sm font-medium"></textarea>
+        </div>
+      </div>
+
+      <!-- Seletor de Termos e Normas Oficiais (4 Documentos) -->
+      <div class="luxury-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-warmborder pb-3">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-plum-800">Termos de Ciência &amp; Normas Oficiais</h2>
+            <p class="text-xs text-gray-500">Textos fiéis aos PDFs da Encanto Estética com dupla assinatura e impressão A4</p>
+          </div>
+          <select id="termSelector" class="rounded-xl border border-plum-200 bg-plum-50 text-plum-800 font-bold text-xs sm:text-sm px-3 py-2">
+            <option value="vasinhos">1. Normas — Secagem de Vasinhos (LIP &amp; Injetável)</option>
+            <option value="herus">2. Normas — Ultrassom Herus HIFU 4D (com Pré-Tratamento)</option>
+            <option value="corporal">3. Normas — Criolipólise e Protocolo para Glúteos</option>
+            <option value="botox15">4. Termo de Retorno — Toxina Botulínica e Preenchedores (15 dias)</option>
+          </select>
+        </div>
+
+        <div id="termTextBox" class="bg-pearl border border-warmborder rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-gray-700 space-y-2.5 max-h-80 overflow-y-auto leading-relaxed"></div>
+
+        <!-- Dupla Assinatura (Cliente + Profissional) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-plum-800"> Assinatura da Cliente</span>
+              <button id="btnClearTermClientSig" type="button" class="text-xs text-gray-500 underline">Limpar</button>
+            </div>
+            <div class="relative rounded-2xl border-2 border-dashed border-plum-300 bg-white overflow-hidden">
+              <canvas id="termClientSigCanvas" class="draw-canvas w-full h-32 block"></canvas>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-plum-800"> Assinatura da Profissional Responsável</span>
+              <button id="btnClearTermProfSig" type="button" class="text-xs text-gray-500 underline">Limpar</button>
+            </div>
+            <div class="relative rounded-2xl border-2 border-dashed border-rosegold-300 bg-white overflow-hidden">
+              <canvas id="termProfSigCanvas" class="draw-canvas w-full h-32 block"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-2 pt-2">
+          <button id="btnSignTerm" type="button" class="luxury-btn touch-lg px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm">
+             Assinar Termo Digitalmente
+          </button>
+          <button id="btnPrintTerm" type="button" class="luxury-btn touch-lg px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold bg-signature text-white shadow-glow">
+             Imprimir Contrato / Termo (A4)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: CONTROLE DE SESSÕES & PROTOCOLO ==================== -->
+    <section id="panel-sessoes" class="tab-panel hidden animate-panel space-y-5">
+      <!-- Placar Visual de Pacotes -->
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="font-serif text-2xl font-bold text-plum-800">Pacotes &amp; Saldos da Paciente</h2>
+        <div class="flex gap-2 flex-wrap">
+          <button id="btnOpenAddPkg" type="button" class="luxury-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-plum-50 text-plum-700 border border-plum-200 hover:bg-plum-100">
+            + Somar Novo Pacote
+          </button>
+          <button id="btnOpenAbsence" type="button" class="luxury-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200">
+             Registrar Falta (-1)
+          </button>
+          <button id="btnOpenRealizado" type="button" class="luxury-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm">
+             Realizado (Registrar Sessão &amp; Assinar)
+          </button>
+        </div>
+      </div>
+
+      <div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+      <!-- Histórico de Pacotes Adicionados -->
+      <div class="luxury-card p-4 space-y-2">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-plum-700">Histórico de Pacotes &amp; Estornos</p>
+        <div id="pkgNotesContainer" class="space-y-1.5 text-xs text-gray-700"></div>
+      </div>
+
+      <!-- Tabela Controle de Sessão -->
+      <div class="luxury-card overflow-hidden">
+        <div class="px-5 py-4 bg-plum-50/70 border-b border-warmborder flex items-center justify-between">
+          <h3 class="font-serif text-xl font-bold text-plum-800">Controle de Sessão</h3>
+          <span id="sessionsCountPill" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-plum-700 border border-warmborder">0 sessões</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-pearl border-b border-warmborder text-[11px] uppercase tracking-wider text-gray-500">
+                <th class="py-3 px-3">Data</th>
+                <th class="py-3 px-2">#</th>
+                <th class="py-3 px-3">Procedimento</th>
+                <th class="py-3 px-3">Região / Parâm.</th>
+                <th class="py-3 px-3">Disparos/ML</th>
+                <th class="py-3 px-3">Lote / Validade</th>
+                <th class="py-3 px-3">Status / Ação</th>
+                <th class="py-3 px-3 text-center">Ass. Prof.</th>
+                <th class="py-3 px-3 text-center">Ass. Cliente</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTableBody" class="divide-y divide-warmborder/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Protocolo de Atendimento (Evolução Clínica) -->
+      <div class="luxury-card p-5 sm:p-6 space-y-4">
+        <h3 class="font-serif text-xl font-bold text-plum-800">Protocolo de Atendimento (Evolução Clínica)</h3>
+        <form id="formProtocol" class="flex flex-col sm:flex-row gap-2">
+          <input id="inputProtocolObs" type="text" required placeholder="OBS: Descreva a evolução clínica, intercorrências ou orientações..."
+            class="flex-1 rounded-xl border border-warmborder px-4 py-2.5 text-sm focus:ring-2 focus:ring-plum-500 focus:outline-none" />
+          <button type="submit" class="luxury-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-plum-600 text-white hover:bg-plum-700">
+            + Adicionar Evolução
+          </button>
+        </form>
+        <div id="protocolTimeline" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: MAPAS ANATÔMICOS & FOTOS ==================== -->
+    <section id="panel-mapas" class="tab-panel hidden animate-panel space-y-5">
+      <!-- Prancha de Mapeamento -->
+      <div class="luxury-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-warmborder pb-3">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-plum-800">Mapas Anatômicos Interativos</h2>
+            <p class="text-xs text-gray-500">Marque pontos numerados ou desenhe com caneta diretamente sobre o mapa</p>
+          </div>
+          <select id="mapSelector" class="rounded-xl border border-plum-200 bg-plum-50 text-plum-800 font-bold text-xs sm:text-sm px-3 py-2">
+            <option value="facial">1. Mapa Facial Anatômico (Herus / Botox / Preenchimento)</option>
+            <option value="pernas">2. Mapa Vasinhos / Pernas (Frente e Verso)</option>
+            <option value="corporal">3. Mapa Corporal (Criolipólise &amp; Glúteos)</option>
+          </select>
+        </div>
+
+        <!-- Campos Dedicados do PDF HERUS ANMNESE -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs bg-pearl p-3.5 rounded-2xl border border-warmborder">
+          <div>
+            <label class="block font-bold text-plum-700 mb-1">BOTOX (Unidades)</label>
+            <input id="map_botox" type="text" placeholder="Ex.: 50 U" class="w-full rounded-lg border border-warmborder bg-white px-2.5 py-1.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-plum-700 mb-1">HERUS (Disparos)</label>
+            <input id="map_herus" type="text" placeholder="Ex.: 350 disp." class="w-full rounded-lg border border-warmborder bg-white px-2.5 py-1.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-plum-700 mb-1">ROSTO / REGIÃO</label>
+            <input id="map_region" type="text" placeholder="Ex.: Full Face" class="w-full rounded-lg border border-warmborder bg-white px-2.5 py-1.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-plum-700 mb-1">PREENCHIMENTO (ML)</label>
+            <input id="map_ml" type="text" placeholder="Ex.: 2 ml" class="w-full rounded-lg border border-warmborder bg-white px-2.5 py-1.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-plum-700 mb-1">LOTE</label>
+            <input id="map_lote" type="text" placeholder="Ex.: LT-8821" class="w-full rounded-lg border border-warmborder bg-white px-2.5 py-1.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-plum-700 mb-1">VALIDADE</label>
+            <input id="map_val" type="text" placeholder="Ex.: 10/2027" class="w-full rounded-lg border border-warmborder bg-white px-2.5 py-1.5" />
+          </div>
+        </div>
+
+        <!-- Barra de Ferramentas do Mapa -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-plum-50/60 p-3 rounded-2xl border border-plum-100">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-map-color="#7D2E4F" class="map-color-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border-2 border-plum-600 text-plum-800"> Botox/Pontos</button>
+            <button type="button" data-map-color="#C47D5B" class="map-color-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-warmborder text-rosegold-600"> Herus/Disparos</button>
+            <button type="button" data-map-color="#2563EB" class="map-color-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-warmborder text-blue-700"> Preench./Glicose</button>
+            <button type="button" data-map-color="#15803D" class="map-color-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-warmborder text-emerald-700"> Bioest./Crio</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnToolPen" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-plum-600 text-white"> Caneta</button>
+            <button id="btnToolPin" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-warmborder text-gray-700"> Ponto #</button>
+            <button id="btnToolEraser" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-warmborder text-gray-700"> Borracha</button>
+            <button id="btnMapUndo" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-warmborder">↩</button>
+            <button id="btnMapClear" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-warmborder"></button>
+            <button id="btnSaveMap" type="button" class="luxury-btn px-4 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white hover:bg-emerald-700">
+               Salvar Mapeamento
+            </button>
+          </div>
+        </div>
+
+        <!-- Prancha SVG + Canvas -->
+        <div class="relative w-full max-w-3xl mx-auto rounded-2xl border border-warmborder bg-white overflow-hidden shadow-inner">
+          <div id="mapSvgStage" class="w-full aspect-[16/10] flex items-center justify-center pointer-events-none select-none"></div>
+          <canvas id="mapDrawCanvas" class="draw-canvas absolute inset-0 w-full h-full"></canvas>
+        </div>
+
+        <!-- Mapas Salvos -->
+        <div class="space-y-2 pt-2">
+          <h3 class="text-sm font-extrabold text-plum-800">Mapeamentos Salvos no Prontuário</h3>
+          <div id="savedMapsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Galeria de Fotos & Comparador Interativo Antes vs. Depois -->
+      <div class="luxury-card p-5 sm:p-6 space-y-5">
+        <div class="border-b border-warmborder pb-3">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-plum-800">Fotos Clínicas (Antes · Durante · Depois)</h2>
+          <p class="text-xs text-gray-500">Upload com compressão automática via Canvas + comparador arrastável</p>
+        </div>
+
+        <form id="formUploadPhoto" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs bg-pearl p-4 rounded-2xl border border-warmborder">
+          <div>
+            <label class="block font-bold text-gray-600 mb-1">Fase</label>
+            <select id="photoPhase" class="w-full rounded-xl border border-warmborder bg-white px-3 py-2 font-bold">
+              <option value="Antes">Antes</option>
+              <option value="Durante">Durante</option>
+              <option value="Depois">Depois</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-gray-600 mb-1">Legenda</label>
+            <input id="photoCaption" type="text" placeholder="Ex.: Panturrilha direita" class="w-full rounded-xl border border-warmborder bg-white px-3 py-2" />
+          </div>
+          <div class="lg:col-span-2">
+            <label class="block font-bold text-gray-600 mb-1">Imagem / Câmera</label>
+            <input id="photoFile" type="file" accept="image/*" capture="environment" required class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-plum-100 file:text-plum-800 file:font-bold" />
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="luxury-btn w-full py-2.5 rounded-xl font-extrabold bg-plum-600 text-white hover:bg-plum-700">
+              + Salvar Foto
+            </button>
+          </div>
+        </form>
+
+        <!-- Comparador Interativo com Slider -->
+        <div id="compareSection" class="space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-extrabold uppercase text-plum-700">Comparador Interativo · Antes vs. Depois</p>
+            <span class="text-[11px] text-gray-500">Arraste o controle abaixo</span>
+          </div>
+          <div id="compareSliderBox" class="compare-wrap relative w-full max-w-2xl mx-auto h-64 rounded-2xl border border-warmborder bg-pearl flex items-center justify-center text-xs text-gray-400">
+            Envie pelo menos 1 foto "Antes" e 1 foto "Depois" para ativar o comparador arrastável.
+          </div>
+          <div id="compareRangeWrap" class="hidden max-w-2xl mx-auto flex items-center gap-3">
+            <span class="text-xs font-bold text-plum-700">Antes</span>
+            <input id="compareSliderInput" type="range" min="0" max="100" value="50" class="flex-1 accent-plum-600" />
+            <span class="text-xs font-bold text-emerald-700">Depois</span>
+          </div>
+        </div>
+
+        <!-- Filtros + Grade de Fotos -->
+        <div class="flex gap-1.5 flex-wrap">
+          <button type="button" data-pfilter="Todas" class="pfilter-btn px-3 py-1 rounded-xl text-xs font-bold bg-plum-600 text-white">Todas</button>
+          <button type="button" data-pfilter="Antes" class="pfilter-btn px-3 py-1 rounded-xl text-xs font-bold bg-plum-50 text-plum-700">Antes</button>
+          <button type="button" data-pfilter="Durante" class="pfilter-btn px-3 py-1 rounded-xl text-xs font-bold bg-plum-50 text-plum-700">Durante</button>
+          <button type="button" data-pfilter="Depois" class="pfilter-btn px-3 py-1 rounded-xl text-xs font-bold bg-plum-50 text-plum-700">Depois</button>
+        </div>
+        <div id="photosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 5: AUDITORIA & LOG DE ALTERAÇÕES ==================== -->
+    <section id="panel-auditoria" class="tab-panel hidden animate-panel space-y-4">
+      <div class="luxury-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-warmborder pb-3">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-plum-800">Auditoria &amp; Log de Alterações</h2>
+            <p class="text-xs text-gray-500">Rastreabilidade completa por profissional logada, módulo, data e hora</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="auditSearch" type="text" placeholder="Buscar no log..." class="rounded-xl border border-warmborder px-3 py-1.5 text-xs" />
+            <select id="auditModuleFilter" class="rounded-xl border border-warmborder px-3 py-1.5 text-xs font-bold">
+              <option value="Todos">Todos os módulos</option>
+              <option value="Anamnese">Anamnese</option>
+              <option value="Avaliação">Avaliação</option>
+              <option value="Termos">Termos</option>
+              <option value="Sessões">Sessões</option>
+              <option value="Mapas">Mapas</option>
+              <option value="Fotos">Fotos</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sticky top-0 bg-pearl border-b border-warmborder text-[11px] uppercase text-gray-500">
+              <tr>
+                <th class="py-2.5 px-3">Data / Hora</th>
+                <th class="py-2.5 px-3">Profissional</th>
+                <th class="py-2.5 px-3">Módulo</th>
+                <th class="py-2.5 px-3">Ação / Detalhes</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody" class="divide-y divide-warmborder/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 6: RESUMO & INTEGRAÇÃO SOCIALHUB ==================== -->
+    <section id="panel-socialhub" class="tab-panel hidden animate-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="luxury-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold text-plum-800">Status SocialHub CRM</h3>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">● Conectado</span>
+          </div>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Cada assinatura ou sessão registrada dispara automaticamente um evento estruturado para a API/Webhook da SocialHub, acionando pós-venda, lembretes e radar de renovação.
+          </p>
+          <div class="space-y-2 pt-2 text-xs">
+            <div class="p-3 rounded-xl bg-plum-50/60 border border-plum-100"><strong>Pós-procedimento 24h:</strong> FPS 30+, sem sol, sem exercício/álcool/carne suína.</div>
+            <div class="p-3 rounded-xl bg-plum-50/60 border border-plum-100"><strong>Retorno Inteligente:</strong> 7 dias (Glicose) · 15 dias (Laser LIP / Retorno Botox &amp; Preenchedor).</div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900"><strong>Radar Renovação:</strong> Alerta automático quando restarem ≤ 2 sessões no pacote.</div>
+          </div>
+          <button id="btnExportJson" type="button" class="luxury-btn w-full py-2.5 rounded-xl text-xs font-extrabold bg-plum-600 text-white hover:bg-plum-700">
+             Exportar Backup JSON da Paciente
+          </button>
+        </div>
+
+        <div class="lg:col-span-2 luxury-card p-5 space-y-4">
+          <h3 class="font-serif text-xl font-bold text-plum-800">Último Payload Webhook Enviado</h3>
+          <pre id="shTabJson" class="bg-[#1F171A] text-emerald-300 rounded-2xl p-4 text-xs font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODO 2: LINK CLIENTE (WHATSAPP) ==================== -->
+  <main id="clientView" class="hidden flex-1 max-w-2xl w-full mx-auto px-4 py-6 space-y-5">
+    <div class="luxury-card p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2 border-b border-warmborder pb-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-plum-50 text-plum-700 mb-1"> Pré-preenchimento Online · Encanto Estética</span>
+          <h2 class="font-serif text-2xl font-bold text-plum-800">Preencha sua Ficha de Anamnese</h2>
+          <p class="text-xs text-gray-500">Suas respostas são enviadas com segurança direto para o seu prontuário.</p>
+        </div>
+        <button id="btnCopyWaLinkClient" type="button" class="luxury-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-plum-600 text-white">
+           Copiar Link
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">Tratamento</label>
+          <select id="cl_ficha" class="w-full rounded-xl border border-warmborder px-3 py-2 font-bold text-plum-800">
+            <option value="vasinhos">Secagem de Vasinhos</option>
+            <option value="facial">Facial Full Face (Herus 4D / Botox)</option>
+            <option value="corporal">Corporal (Criolipólise / Glúteos)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">Nome Completo *</label>
+          <input id="cl_nome" type="text" placeholder="Seu nome" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">Celular (WhatsApp) *</label>
+          <input id="cl_cel" type="text" placeholder="(11) 99999-0000" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">Idade *</label>
+          <input id="cl_idade" type="number" placeholder="Ex.: 40" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+        </div>
+      </div>
+
+      <div id="cl_questions" class="space-y-2 pt-1"></div>
+
+      <div class="space-y-1.5 pt-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-plum-800"> Assine com o dedo abaixo:</span>
+          <button id="btnClearClSig" type="button" class="text-xs text-gray-500 underline">Limpar</button>
+        </div>
+        <div class="rounded-2xl border-2 border-dashed border-plum-300 bg-white overflow-hidden">
+          <canvas id="clientSigCanvas" class="draw-canvas w-full h-36 block"></canvas>
+        </div>
+      </div>
+
+      <button id="btnSubmitClient" type="button" class="luxury-btn touch-lg w-full py-3.5 rounded-2xl text-sm font-extrabold bg-signature text-white shadow-glow">
+        Enviar Anamnese Assinada para a Clínica
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== GAVETA LATERAL: SIMULADOR SOCIALHUB ==================== -->
+  <div id="shBackdrop" class="fixed inset-0 z-40 hidden bg-black/40 backdrop-blur-[1px]"></div>
+  <aside id="shDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-warmborder transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 bg-signature text-white flex items-center justify-between">
+      <div>
+        <h3 class="font-extrabold text-base"> Simulador SocialHub (Ao Vivo)</h3>
+        <p class="text-xs text-white/85">Automações disparadas para WhatsApp &amp; CRM</p>
+      </div>
+      <button id="btnCloseSh" type="button" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 font-bold"></button>
+    </div>
+    <div class="p-4 flex-1 overflow-y-auto space-y-4">
+      <div class="rounded-2xl overflow-hidden border border-warmborder">
+        <div class="px-3.5 py-2 bg-[#075E54] text-white text-xs font-bold">WhatsApp · Encanto Estética Oficial</div>
+        <div id="shDrawerWaList" class="wa-wallpaper p-3.5 space-y-2.5 max-h-72 overflow-y-auto text-xs"></div>
+      </div>
+      <div id="shDrawerAlerts" class="space-y-2 text-xs"></div>
+      <details class="bg-[#1F171A] text-emerald-300 rounded-2xl p-3.5 text-xs" open>
+        <summary class="cursor-pointer font-bold text-white"> Último Webhook JSON</summary>
+        <pre id="shDrawerJson" class="mt-2 overflow-x-auto whitespace-pre-wrap font-mono text-[11px]"></pre>
+      </details>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL: REALIZADO (REGISTRAR SESSÃO) ==================== -->
+  <div id="modalRealizado" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-3 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-warmborder overflow-hidden my-auto">
+      <div class="px-5 py-4 bg-signature text-white flex items-center justify-between">
+        <h3 class="font-extrabold text-base"> Registrar Sessão Realizada &amp; Assinar</h3>
+        <button id="btnCloseRealizado" type="button" class="w-8 h-8 rounded-xl bg-white/20 font-bold"></button>
+      </div>
+      <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Procedimento</label>
+            <select id="rs_proc" class="w-full rounded-xl border border-warmborder px-3 py-2 font-bold text-plum-800"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Região</label>
+            <input id="rs_region" type="text" placeholder="Ex.: Pernas / Full Face / Abdômen" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Parâmetros</label>
+            <input id="rs_param" type="text" placeholder="Ex.: 20 J/cm² · III Leve" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Disparos / ML / Unidades</label>
+            <input id="rs_shots" type="text" placeholder="Ex.: 154 disparos ou 2 ml" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Produto / Lote</label>
+            <input id="rs_lote" type="text" placeholder="Ex.: Glicose 75% · LT-2604" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Validade / Quantidade</label>
+            <input id="rs_val" type="text" placeholder="Ex.: Val 10/2027 · 1 ampola" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <div class="flex justify-between"><span class="text-xs font-bold text-plum-800"> Ass. Profissional</span><button id="btnClrRsProf" type="button" class="text-[11px] underline text-gray-500">Limpar</button></div>
+            <div class="rounded-xl border-2 border-dashed border-rosegold-300 bg-white overflow-hidden"><canvas id="rsProfSig" class="draw-canvas w-full h-28 block"></canvas></div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between"><span class="text-xs font-bold text-plum-800"> Ass. Cliente</span><button id="btnClrRsClient" type="button" class="text-[11px] underline text-gray-500">Limpar</button></div>
+            <div class="rounded-xl border-2 border-dashed border-plum-300 bg-white overflow-hidden"><canvas id="rsClientSig" class="draw-canvas w-full h-28 block"></canvas></div>
+          </div>
+        </div>
+
+        <button id="btnConfirmRealizado" type="button" class="luxury-btn w-full py-3.5 rounded-2xl text-sm font-extrabold bg-emerald-600 text-white hover:bg-emerald-700 shadow-md">
+          Confirmar Sessão &amp; Disparar SocialHub
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SOMAR PACOTE ==================== -->
+  <div id="modalPkg" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-warmborder overflow-hidden">
+      <div class="px-5 py-4 bg-plum-600 text-white flex items-center justify-between">
+        <h3 class="font-extrabold text-base">+ Somar Novo Pacote</h3>
+        <button id="btnClosePkg" type="button" class="w-8 h-8 rounded-xl bg-white/15 font-bold"></button>
+      </div>
+      <form id="formPkg" class="p-5 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">Procedimento</label>
+          <select id="pkg_proc" class="w-full rounded-xl border border-warmborder px-3 py-2 font-bold text-plum-800"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">Sessões a Somar</label>
+          <input id="pkg_qty" type="number" min="1" value="5" required class="w-full rounded-xl border border-warmborder px-3 py-2 font-bold text-lg" />
+        </div>
+        <button type="submit" class="luxury-btn w-full py-3 rounded-2xl font-extrabold bg-emerald-600 text-white">Somar ao Saldo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FALTA / ESTORNO ==================== -->
+  <div id="modalAbsence" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-warmborder overflow-hidden">
+      <div class="px-5 py-4 bg-amber-500 text-amber-950 flex items-center justify-between">
+        <h3 class="font-extrabold text-base"> Registrar Falta (-1 sessão)</h3>
+        <button id="btnCloseAbs" type="button" class="w-8 h-8 rounded-xl bg-black/10 font-bold"></button>
+      </div>
+      <form id="formAbs" class="p-5 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">Procedimento</label>
+          <select id="abs_proc" class="w-full rounded-xl border border-warmborder px-3 py-2 font-bold"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">Justificativa / Motivo</label>
+          <input id="abs_reason" type="text" required placeholder="Ex.: Faltou sem aviso prévio" class="w-full rounded-xl border border-warmborder px-3 py-2" />
+        </div>
+        <button type="submit" class="luxury-btn w-full py-3 rounded-2xl font-extrabold bg-amber-500 text-amber-950">Confirmar Falta (-1)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NOVA PACIENTE ==================== -->
+  <div id="modalNewPatient" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-warmborder overflow-hidden">
+      <div class="px-5 py-4 bg-signature text-white flex items-center justify-between">
+        <h3 class="font-extrabold text-base">+ Nova Paciente</h3>
+        <button id="btnCloseNP" type="button" class="w-8 h-8 rounded-xl bg-white/20 font-bold"></button>
+      </div>
+      <form id="formNP" class="p-5 space-y-3.5 text-sm">
+        <div><label class="block text-xs font-bold text-gray-600 mb-1">Nome Completo *</label><input id="np_nome" required class="w-full rounded-xl border border-warmborder px-3 py-2" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold text-gray-600 mb-1">Idade *</label><input id="np_idade" type="number" value="45" required class="w-full rounded-xl border border-warmborder px-3 py-2" /></div>
+          <div><label class="block text-xs font-bold text-gray-600 mb-1">Celular *</label><input id="np_cel" required placeholder="(11) 99999-0000" class="w-full rounded-xl border border-warmborder px-3 py-2" /></div>
+        </div>
+        <div><label class="block text-xs font-bold text-gray-600 mb-1">Ficha Inicial</label>
+          <select id="np_ficha" class="w-full rounded-xl border border-warmborder px-3 py-2 font-bold text-plum-800">
+            <option value="vasinhos">Vasinhos</option>
+            <option value="facial">Facial Full Face</option>
+            <option value="corporal">Corporal</option>
+          </select>
+        </div>
+        <button type="submit" class="luxury-btn w-full py-3 rounded-2xl font-extrabold bg-plum-600 text-white">Criar Prontuário</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ÁREA DE IMPRESSÃO A4 + TOASTS -->
+  <div id="printSheet"></div>
+  <div id="toastBox" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none space-y-2 w-[92%] max-w-md"></div>
+
+  <!-- ==================== SCRIPT PRINCIPAL ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'encanto_digital_v2';
+
+      const PROCS = {
+        laser: 'Laser LIP',
+        glicose: 'Glicose',
+        herus: 'Herus 4D',
+        botox: 'Botox',
+        bioestimulador: 'Bioestimulador',
+        crio: 'Criolipólise',
+        gluteos: 'Glúteos'
+      };
+
+      const BASE_HEALTH_Q = [
+        { k: 'cirurgico', l: 'Antecedentes cirúrgicos?', det: true, alert: 'Cirurgia' },
+        { k: 'estetico', l: 'Tratamento estético atual ou anterior?', det: true },
+        { k: 'alergico', l: 'Antecedentes alérgicos?', det: true, alert: 'Alergia' },
+        { k: 'fumante', l: 'É fumante?' },
+        { k: 'marcapasso', l: 'Possui Marca-Passo?', alert: 'MARCA-PASSO' },
+        { k: 'tratMedico', l: 'Faz algum tratamento Médico?', det: true, alert: 'Trat. Médico' },
+        { k: 'tratPsico', l: 'Está em tratamento Psicológico?', det: true },
+        { k: 'medicamentos', l: 'Faz uso de medicamentos?', det: true, alert: 'Medicamentos' },
+        { k: 'oncologico', l: 'Antecedentes oncológicos (câncer)?', det: true, alert: 'Oncológico' },
+        { k: 'hipertensao', l: 'Hipertensão?', alert: 'Hipertensão' },
+        { k: 'hipotensao', l: 'Hipotensão?' },
+        { k: 'diabetes', l: 'Diabetes?', alert: 'Diabetes' },
+        { k: 'epilepsia', l: 'Epilepsia?', alert: 'Epilepsia' },
+        { k: 'hiv', l: 'É portador(a) do vírus HIV?', alert: 'HIV' },
+        { k: 'hepatite', l: 'Hepatite B ou C?', alert: 'Hepatite B/C' },
+        { k: 'sifilis', l: 'Sífilis?', alert: 'Sífilis' },
+        { k: 'cuidados', l: 'Cuidados diários e produtos em uso?', det: true },
+        { k: 'sol15', l: 'Ficou exposto ao sol nos últimos 15 dias?', alert: 'Sol 15 dias' }
+      ];
+
+      const FICHAS = {
+        vasinhos: {
+          title: 'Ficha de Anamnese — Vasinhos (Luz Intensa Pulsada & Injetável)',
+          termSub: 'Estou ciente das normas e procedimentos para tratamento à Luz Intensa Pulsada e aplicação injetável.',
+          questions: [...BASE_HEALTH_Q, { k: 'imagem', l: 'Autorizo o uso da minha imagem e resultados' }],
+          openFields: [{ k: 'estadoSaude', l: 'Qual é seu estado de saúde e bem-estar no momento? (dor de cabeça, febre, etc.)' }],
+          draEval: [
+            { k: 'vasinhos', l: 'Vasinhos? (Grau)' },
+            { k: 'varizes', l: 'Varizes? (Grau)' },
+            { k: 'lesoes', l: 'Lesões? (Grau)' },
+            { k: 'manchas', l: 'Manchas? (Localização)' }
+          ]
+        },
+        facial: {
+          title: 'Ficha de Anamnese — Facial Full Face (Herus HIFU 4D / Botox / Preenchedores)',
+          termSub: 'Estou ciente das normas e procedimentos para o tratamento com ULTRASSOM Herus HIFU 4D e preenchedores.',
+          questions: [
+            { k: 'cirurgico', l: 'Antecedentes cirúrgicos?', det: true, alert: 'Cirurgia' },
+            { k: 'botoxPrev', l: 'Tratamento estético atual ou anterior com BOTOX?', det: true },
+            { k: 'bioPrev', l: 'Tratamento estético atual ou anterior com BIOESTIMULADORES?', det: true },
+            { k: 'estetico', l: 'Tratamento estético atual ou anterior?', det: true },
+            { k: 'alergico', l: 'Antecedentes alérgicos?', det: true, alert: 'Alergia' },
+            { k: 'epilepsia', l: 'Epilepsia?', alert: 'Epilepsia' },
+            { k: 'fumante', l: 'É fumante?' },
+            { k: 'marcapasso', l: 'Possui Marca-Passo?', alert: 'MARCA-PASSO' },
+            { k: 'tratMedico', l: 'Faz algum tratamento Médico?', det: true, alert: 'Trat. Médico' },
+            { k: 'tratPsico', l: 'Está em tratamento Psicológico?', det: true },
+            { k: 'medicamentos', l: 'Faz uso de medicamentos?', det: true, alert: 'Medicamentos' },
+            { k: 'oncologico', l: 'Antecedentes oncológicos (câncer)?', det: true, alert: 'Oncológico' },
+            { k: 'hipertensao', l: 'Hipertensão?', alert: 'Hipertensão' },
+            { k: 'hipotensao', l: 'Hipotensão?' },
+            { k: 'diabetes', l: 'Diabetes?', alert: 'Diabetes' },
+            { k: 'hiv', l: 'É portador(a) do vírus HIV?', alert: 'HIV' },
+            { k: 'hepatite', l: 'Hepatite B ou C?', alert: 'Hepatite B/C' },
+            { k: 'sifilis', l: 'Sífilis?', alert: 'Sífilis' },
+            { k: 'sol15', l: 'Ficou exposto ao sol nos últimos 15 dias?', alert: 'Sol 15 dias' },
+            { k: 'protetor', l: 'Utiliza protetor solar regularmente?' },
+            { k: 'gravidezUs', l: 'Em caso de gravidez: já realizou ultrassom durante a gestação sem complicações?', alert: 'Gravidez' },
+            { k: 'roacutan', l: 'Você já fez uso de isotretinoína (Roacutan) ou outros tratamentos para a pele?', alert: 'Roacutan' },
+            { k: 'imagem', l: 'Autorizo o uso da minha imagem e resultados' }
+          ],
+          openFields: [
+            { k: 'estadoSaude', l: 'Qual é seu estado de saúde e bem-estar no momento? (dor de cabeça, febre, etc.)' },
+            { k: 'infoExtra', l: 'Existe alguma informação que você considera importante para compartilhar?' }
+          ],
+          draEval: []
+        },
+        corporal: {
+          title: 'Ficha de Anamnese — Corporal (Criolipólise & Protocolo para Glúteos)',
+          termSub: 'Estou ciente das normas e procedimentos para o tratamento corporal, e de acordo com todas as informações.',
+          questions: [...BASE_HEALTH_Q, { k: 'imagem', l: 'Autorizo o uso da minha imagem e resultados' }],
+          openFields: [{ k: 'estadoSaude', l: 'Qual é seu estado de saúde e bem-estar no momento? (dor de cabeça, febre, etc.)' }],
+          draEval: [
+            { k: 'flacidez', l: 'Flacidez? (Grau)' },
+            { k: 'estrias', l: 'Estrias? (Grau)' },
+            { k: 'lesoes', l: 'Lesões? (Grau)' },
+            { k: 'manchas', l: 'Manchas? (Localização)' }
+          ]
+        }
+      };
+
+      const TERMS_LIBRARY = {
+        vasinhos: {
+          title: 'NORMAS E PROCEDIMENTOS — SECAGEM DE VASINHOS À LUZ INTENSA PULSADA E APLICAÇÃO INJETÁVEL',
+          html: `
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>O afastamento do sol antes de iniciar o tratamento deve ser de no mínimo <strong>15 (QUINZE) dias</strong>.</li>
+              <li>Não deve ser utilizado bronzeamento a jato nem autobronzeadores, pois o pigmento altera a coloração da pele podendo causar manchas.</li>
+              <li><strong>Grávidas não podem realizar o tratamento.</strong> Mulheres amamentando somente com autorização médica.</li>
+              <li>Clientes em tratamento com <strong>isotretinoína via oral (Roacutan)</strong> não podem realizar Luz Intensa Pulsada durante o uso.</li>
+              <li>Clientes com alterações hormonais ou problemas circulatórios devem manter acompanhamento médico especializado.</li>
+              <li>Não utilizar no local ácido glicólico, retinóico ou produtos à base de álcool.</li>
+              <li>Obrigatório uso de <strong>óculos de proteção</strong> durante toda a aplicação de Luz Intensa Pulsada.</li>
+              <li>Fundamental o uso de <strong>filtro solar FPS 30 ou mais</strong>, pelo menos 2 vezes ao dia.</li>
+              <li><strong>Restrição de 24h:</strong> evitar exercícios físicos, bebidas alcoólicas e carne suína nas 24h seguintes.</li>
+              <li>Intervalo mínimo: <strong>15 dias para Luz Intensa Pulsada</strong> e <strong>7 dias para Aplicação Injetável</strong>.</li>
+            </ul>
+            <p class="pt-2 font-semibold">Declaro que recebi, li e concordei com todas as normas, contraindicações e orientações acima, reconhecendo que o resultado varia conforme fatores biológicos individuais.</p>`
+        },
+        herus: {
+          title: 'NORMAS E PROCEDIMENTOS — ULTRASSOM MICRO E MACROFOCADO HERUS HIFU 4D',
+          html: `
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Não utilizar bronzeamento a jato nem autobronzeadores.</li>
+              <li><strong>GRAVIDEZ:</strong> recomenda-se evitar procedimentos cosméticos durante a gestação; discuta com seu obstetra antes de prosseguir.</li>
+              <li>Clientes em uso de <strong>isotretinoína oral (Roacutan)</strong> devem avisar obrigatoriamente a responsável.</li>
+              <li>Logo após a aplicação, a pele pode apresentar vermelhidão, ardência ou coceira temporária.</li>
+              <li>Uso obrigatório de filtro solar <strong>FPS 30+ pelo menos 2x ao dia</strong> e restrição de 24h para exercícios físicos, álcool e carne suína.</li>
+            </ul>
+            <p class="font-bold text-plum-800 pt-2">CUIDADOS PRÉ-TRATAMENTO:</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Consulta inicial com Biomédica qualificada para avaliar elegibilidade.</li>
+              <li>Evitar exposição solar excessiva e suspender ácidos ou retinoides tópicos dias antes, conforme orientação.</li>
+            </ul>`
+        },
+        corporal: {
+          title: 'NORMAS E PROCEDIMENTOS — CRIOLIPÓLISE E PROTOCOLO PARA GLÚTEOS',
+          html: `
+            <p><strong>1. Consentimento e Informação:</strong> Declaro que fui informado(a) de forma clara sobre o objetivo, possíveis riscos/complicações e resultados esperados, tendo todas as dúvidas esclarecidas.</p>
+            <p><strong>2. Riscos e Responsabilidades:</strong> Estou ciente de que procedimentos estéticos não garantem resultados específicos e comprometo-me a seguir todas as orientações pré e pós-procedimento.</p>
+            <p><strong>3. Autorização:</strong> Autorizo a realização dos procedimentos conforme planejado e o eventual uso de imagens para fins médicos/científicos preservando minha identidade.</p>
+            <p><strong>4. Isenção de Responsabilidade:</strong> Isento a clínica de responsabilidades por descumprimento dos cuidados ou reações imprevisíveis do organismo.</p>
+            <p><strong>5. Disposições Gerais:</strong> Este termo tem validade jurídica e representa meu consentimento livre e informado.</p>`
+        },
+        botox15: {
+          title: 'TERMO DE CIÊNCIA E RESPONSABILIDADE — RETORNO DE TOXINA BOTULÍNICA E PREENCHEDORES',
+          html: `
+            <p>Declaro que fui devidamente orientado(a) sobre a necessidade de retorno para avaliação e possíveis retoques:</p>
+            <ol class="list-decimal pl-5 space-y-1.5">
+              <li><strong>Prazo máximo de 15 (quinze) dias:</strong> o retorno deve ser agendado e realizado em até 15 dias após o procedimento.</li>
+              <li><strong>Perda do retoque gratuito:</strong> caso não compareça dentro desse prazo, por qualquer motivo pessoal, perco o direito ao retoque gratuito.</li>
+              <li><strong>Descarte sanitário:</strong> após 15 dias, o produto reservado perde estabilidade e efetividade, devendo ser descartado conforme normas sanitárias vigentes.</li>
+              <li><strong>Sem reposição gratuita:</strong> ultrapassado o prazo de 15 dias, não haverá reposição ou reaplicação sem novo custo.</li>
+            </ol>`
+        }
+      };
+
+      const SAMPLE_SIG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="48" viewBox="0 0 160 48"><path d="M12 34 C20 12, 28 14, 34 32 C42 16, 52 18, 56 32 C64 28, 76 18, 86 30 C98 32, 114 14, 124 30 C134 32, 144 26, 152 28" fill="none" stroke="#63203C" stroke-width="2.2" stroke-linecap="round"/></svg>`
+      );
+
+      /* --------------------------------------------------------------------
+       * ESTADO INICIAL (3 PACIENTES DEMO)
+       * ------------------------------------------------------------------ */
+      function defaultState() {
+        return {
+          loggedProf: 'Dra. Rafaella Beatriz (CRBM-1 48766)',
+          activePatientId: 'p1',
+          activeTab: 'anamnese',
+          activeFicha: 'vasinhos',
+          photoFilter: 'Todas',
+          shEvents: [
+            { time: 'Hoje 14:10', title: ' Anamnese Assinada — Eulane Cristina', text: 'PDF da Ficha de Vasinhos (Controle 11768) salvo no CRM e cópia enviada no WhatsApp.' },
+            { time: 'Hoje 14:30', title: ' Sessão 7/9 Laser LIP Confirmada', text: 'Cuidados 24h enviados (FPS 30+, sem sol/exercício/álcool/carne suína). Retorno em 15 dias.' }
+          ],
+          shAlerts: [' Radar Renovação: Eulane Cristina restam 2 sessões de Laser LIP — card movido no funil.'],
+          lastPayload: { event: 'session.completed', patient: 'Eulane Cristina dos Santos', control: '11768', procedure: 'Laser LIP', remaining: 2, reminder_days: 15 },
+          auditLog: [
+            { date: '17/12/2026 09:15', user: 'Dra. Rafaella Beatriz (CRBM-1 48766)', module: 'Anamnese', action: 'Prontuário inicializado com base nos 6 PDFs oficiais da Encanto Estética.' }
+          ],
+          patients: [
+            {
+              id: 'p1', controle: '11768', nome: 'Eulane Cristina dos Santos', idade: 42, nasc: '01/01/1984',
+              cpf: '020.974.115-50', profissao: 'Téc. de Enfermagem', estadoCivil: 'Solteira',
+              endereco: 'R. Porto Nacional', numero: '90', bairro: 'Vila Siqueira', cep: '02819-080',
+              cidade: 'São Paulo', celular: '(11) 99452-0505', email: 'eulane.cristina@exemplo.com',
+              defaultFicha: 'vasinhos',
+              answers: { vasinhos: { cirurgico: { v: true, d: 'Vascular, Cesárea' }, imagem: { v: true, d: '' } }, facial: {}, corporal: {} },
+              openFields: { estadoSaude: 'Bem disposta, sem queixas.' },
+              draEval: { vasinhos: { v: true, d: 'Grau II' } },
+              anamneseSig: { img: SAMPLE_SIG, date: '08/08/2026 14:15', by: 'Aline' },
+              returns: [{ date: '07/10/2026 11:00', user: 'Mariana', text: 'Reavaliação: indicado +2 sessões de Glicose para vasinhos finos.' }],
+              eval: { before: 'SIM', when: '1 ano', text: '9 Laser LIP quinzenal + 5 Glicose (Bronze).', reeval: 'Indicado +2 sessões de Glicose.', others: 'Aline — 5x vasinhos', budget: '9 sessões Laser LIP + 5 sessões Glicose — R$ 745,00 (5x R$ 149,00)', facialChecks: [], facialQty: '' },
+              packages: { laser: { total: 9, done: 7 }, glicose: { total: 5, done: 4 }, herus: { total: 0, done: 0 }, botox: { total: 0, done: 0 }, bioestimulador: { total: 0, done: 0 }, crio: { total: 0, done: 0 }, gluteos: { total: 0, done: 0 } },
+              pkgNotes: ['Pacote inicial: 9 Laser LIP + 5 Glicose adicionado em 08/08/2026'],
+              sessions: [
+                { id: 's1', date: '03/12/2026', num: 7, proc: 'laser', region: 'Pernas / III Leve', param: '20 J/cm²', shots: '112 disparos', lote: 'LIP-09 · Val 12/27', status: 'Realizado', sigProf: SAMPLE_SIG, sigClient: SAMPLE_SIG }
+              ],
+              protocols: [
+                { date: '03/12/2026', prof: 'Aline', obs: 'Realizado laser vascular sem intercorrências. Vasinhos bem mais claros.' },
+                { date: '24/08/2026', prof: 'Aline', obs: 'Paciente com pequenas marcas de glicose, aconselhei passar Nebacetin.' }
+              ],
+              maps: [], photos: []
+            },
+            {
+              id: 'p2', controle: '11802', nome: 'Maria Helena Mendes', idade: 64, nasc: '14/05/1962',
+              cpf: '123.456.789-00', profissao: 'Empresária', estadoCivil: 'Casada',
+              endereco: 'Rua Tuiuti', numero: '1420', bairro: 'Tatuapé', cep: '03081-000',
+              cidade: 'São Paulo', celular: '(11) 99812-0001', email: 'maria.helena@exemplo.com',
+              defaultFicha: 'facial',
+              answers: { vasinhos: {}, facial: { hipertensao: { v: true, d: '' }, medicamentos: { v: true, d: 'Losartana 50mg' }, protetor: { v: true, d: '' }, imagem: { v: true, d: '' } }, corporal: {} },
+              openFields: { estadoSaude: 'Pressão controlada.', infoExtra: 'Deseja rejuvenescimento natural sem exageros.' },
+              draEval: {},
+              anamneseSig: { img: SAMPLE_SIG, date: '10/12/2026 10:20', by: 'Dra. Rafaella Beatriz (CRBM-1 48766)' },
+              returns: [],
+              eval: { before: 'NÃO', when: '', text: '', reeval: '', others: '', budget: 'Herus HIFU 4D Full Face + Toxina Botulínica Terço Superior + Bioestimulador Sculptra — R$ 3.490,00 (6x)', facialChecks: ['HERUS: Full Face', 'HERUS: Papada', 'BIO: Sculptra', 'BOTOX: Terço Superior'], facialQty: '50 U Botox · 1 frasco Sculptra' },
+              packages: { laser: { total: 0, done: 0 }, glicose: { total: 0, done: 0 }, herus: { total: 3, done: 1 }, botox: { total: 1, done: 1 }, bioestimulador: { total: 2, done: 0 }, crio: { total: 0, done: 0 }, gluteos: { total: 0, done: 0 } },
+              pkgNotes: ['Pacote Facial Full Face adicionado em 10/12/2026'],
+              sessions: [
+                { id: 's2', date: '10/12/2026', num: 1, proc: 'botox', region: 'Terço Superior', param: '50 U', shots: '50 U', lote: 'BTX-902 · Val 08/27', status: 'Realizado', sigProf: SAMPLE_SIG, sigClient: SAMPLE_SIG }
+              ],
+              protocols: [{ date: '10/12/2026', prof: 'Dra. Rafaella Beatriz (CRBM-1 48766)', obs: 'Aplicação de Toxina Botulínica Terço Superior. Orientado retorno obrigatório em até 15 dias.' }],
+              maps: [], photos: []
+            },
+            {
+              id: 'p3', controle: '11815', nome: 'Renata Oliveira Costa', idade: 36, nasc: '22/09/1990',
+              cpf: '321.654.987-11', profissao: 'Arquiteta', estadoCivil: 'Solteira',
+              endereco: 'Rua Serra de Bragança', numero: '510', bairro: 'Tatuapé', cep: '03318-000',
+              cidade: 'São Paulo', celular: '(11) 99744-0002', email: 'renata.costa@exemplo.com',
+              defaultFicha: 'corporal',
+              answers: { vasinhos: {}, facial: {}, corporal: { imagem: { v: true, d: '' } } },
+              openFields: { estadoSaude: 'Saudável, pratica musculação 4x/semana.' },
+              draEval: { flacidez: { v: true, d: 'Grau I' }, estrias: { v: false, d: '' } },
+              anamneseSig: null,
+              returns: [],
+              eval: { before: 'NÃO', when: '-', text: 'Protocolo Criolipólise Abdômen + Flancos e Protocolo para Glúteos.', reeval: '', others: '', budget: '2 áreas Criolipólise + 4 sessões Glúteos — R$ 1.890,00', facialChecks: [], facialQty: '' },
+              packages: { laser: { total: 0, done: 0 }, glicose: { total: 0, done: 0 }, herus: { total: 0, done: 0 }, botox: { total: 0, done: 0 }, bioestimulador: { total: 0, done: 0 }, crio: { total: 2, done: 0 }, gluteos: { total: 4, done: 0 } },
+              pkgNotes: ['Pacote Corporal (2 Criolipólise + 4 Glúteos) adicionado em 15/12/2026'],
+              sessions: [],
+              protocols: [],
+              maps: [], photos: []
+            }
+          ]
+        };
+      }
+
+      let state = (() => {
+        try { const s = localStorage.getItem(STORAGE_KEY); if (s) return JSON.parse(s); } catch (e) {}
+        return defaultState();
+      })();
+
+      const $ = (id) => document.getElementById(id);
+      const getPt = () => state.patients.find((p) => p.id === state.activePatientId) || state.patients[0];
+      const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} publishSnapshot(); };
+
+      function todayBR() {
+        const d = new Date();
+        return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+      }
+      function nowBR() {
+        const d = new Date();
+        return `${todayBR()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+
+      function toast(msg, type = 'ok') {
+        const el = document.createElement('div');
+        const bg = type === 'err' ? 'bg-rose-700' : type === 'info' ? 'bg-plum-700' : 'bg-emerald-700';
+        el.className = `${bg} text-white pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold`;
+        el.textContent = msg;
+        $('toastBox').appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+
+      function logAudit(module, action) {
+        state.auditLog.unshift({ date: nowBR(), user: state.loggedProf, module, action });
+        save();
+      }
+
+      function copyText(txt) {
+        const ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      }
+
+      /* --------------------------------------------------------------------
+       * CANVAS CONTROLLER (ASSINATURAS + MAPA COM PONTOS NUMERADOS/BORRACHA)
+       * ------------------------------------------------------------------ */
+      class Pad {
+        constructor(el, opts = {}) {
+          this.el = el; this.ctx = el.getContext('2d');
+          this.color = opts.color || '#63203C'; this.width = opts.width || 2.5;
+          this.tool = 'pen'; this.pinNum = 1;
+          this.items = []; this.cur = null; this.down = false;
+          this.bind(); this.resize();
+        }
+        resize() {
+          const r = this.el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const dpr = Math.max(window.devicePixelRatio || 1, 1);
+          this.el.width = Math.round(r.width * dpr); this.el.height = Math.round(r.height * dpr);
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          this.redraw();
+        }
+        pt(e) { const r = this.el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+        bind() {
+          this.el.addEventListener('pointerdown', (e) => {
+            e.preventDefault(); this.el.setPointerCapture(e.pointerId);
+            const p = this.pt(e);
+            if (this.tool === 'pin') {
+              this.items.push({ type: 'pin', x: p.x, y: p.y, color: this.color, n: this.pinNum++ });
+              this.redraw(); return;
+            }
+            this.down = true;
+            this.cur = { type: this.tool, color: this.color, w: this.tool === 'eraser' ? 16 : this.width, pts: [p] };
+            this.items.push(this.cur); this.redraw();
+          });
+          this.el.addEventListener('pointermove', (e) => {
+            if (!this.down || !this.cur) return;
+            e.preventDefault(); this.cur.pts.push(this.pt(e)); this.redraw();
+          });
+          const end = () => { this.down = false; this.cur = null; };
+          this.el.addEventListener('pointerup', end);
+          this.el.addEventListener('pointercancel', end);
+        }
+        redraw() {
+          const r = this.el.getBoundingClientRect();
+          this.ctx.clearRect(0, 0, r.width || this.el.width, r.height || this.el.height);
+          this.items.forEach((it) => {
+            if (it.type === 'pin') {
+              this.ctx.save();
+              this.ctx.beginPath(); this.ctx.arc(it.x, it.y, 10, 0, Math.PI * 2);
+              this.ctx.fillStyle = it.color; this.ctx.fill();
+              this.ctx.fillStyle = '#FFFFFF'; this.ctx.font = 'bold 10px Plus Jakarta Sans';
+              this.ctx.textAlign = 'center'; this.ctx.textBaseline = 'middle';
+              this.ctx.fillText(String(it.n), it.x, it.y + 0.5);
+              this.ctx.restore(); return;
+            }
+            this.ctx.save();
+            this.ctx.globalCompositeOperation = it.type === 'eraser' ? 'destination-out' : 'source-over';
+            this.ctx.beginPath(); this.ctx.strokeStyle = it.color; this.ctx.lineWidth = it.w;
+            this.ctx.lineCap = 'round'; this.ctx.lineJoin = 'round';
+            this.ctx.moveTo(it.pts[0].x, it.pts[0].y);
+            for (let i = 1; i < it.pts.length; i++) this.ctx.lineTo(it.pts[i].x, it.pts[i].y);
+            if (it.pts.length === 1) this.ctx.lineTo(it.pts[0].x + 0.5, it.pts[0].y + 0.5);
+            this.ctx.stroke(); this.ctx.restore();
+          });
+        }
+        undo() { this.items.pop(); this.redraw(); }
+        clear() { this.items = []; this.pinNum = 1; this.redraw(); }
+        isEmpty() { return this.items.length === 0; }
+        toURL() { return this.el.toDataURL('image/png'); }
+      }
+
+      const anSigPad = new Pad($('anamneseSigCanvas'));
+      const termClientPad = new Pad($('termClientSigCanvas'));
+      const termProfPad = new Pad($('termProfSigCanvas'), { color: '#A86444' });
+      const rsProfPad = new Pad($('rsProfSig'), { color: '#A86444' });
+      const rsClientPad = new Pad($('rsClientSig'));
+      const clSigPad = new Pad($('clientSigCanvas'));
+      const mapPad = new Pad($('mapDrawCanvas'), { color: '#7D2E4F', width: 3.5 });
+
+      window.addEventListener('resize', () => [anSigPad, termClientPad, termProfPad, rsProfPad, rsClientPad, clSigPad, mapPad].forEach((p) => p.resize()));
+
+      /* --------------------------------------------------------------------
+       * MAPAS ANATÔMICOS SVG (ALTA PRECISÃO CLÍNICA)
+       * ------------------------------------------------------------------ */
+      const MAPS_SVG = {
+        facial: `<svg viewBox="0 0 640 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="400" fill="#FFFFFF"/>
+          <text x="320" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#7D2E4F">MAPA FACIAL ANATÔMICO — HERUS 4D / BOTOX / PREENCHIMENTO</text>
+          <line x1="320" y1="40" x2="320" y2="385" stroke="#E8BDD1" stroke-dasharray="4 4"/>
+          <ellipse cx="320" cy="185" rx="102" ry="126" fill="#FBF7F5" stroke="#7D2E4F" stroke-width="2"/>
+          <path d="M262 296 Q320 352 378 296 L392 382 L248 382 Z" fill="#FBF7F5" stroke="#7D2E4F" stroke-width="1.8"/>
+          <path d="M242 146 Q272 132 300 148" fill="none" stroke="#7D2E4F" stroke-width="2"/>
+          <path d="M340 148 Q368 132 398 146" fill="none" stroke="#7D2E4F" stroke-width="2"/>
+          <ellipse cx="272" cy="172" rx="22" ry="11" fill="none" stroke="#7D2E4F" stroke-width="1.6"/>
+          <ellipse cx="368" cy="172" rx="22" ry="11" fill="none" stroke="#7D2E4F" stroke-width="1.6"/>
+          <path d="M320 162 L308 218 Q320 226 332 218 Z" fill="none" stroke="#C47D5B" stroke-width="1.4"/>
+          <path d="M284 252 Q320 272 356 252 Q320 260 284 252 Z" fill="none" stroke="#7D2E4F" stroke-width="1.8"/>
+          <path d="M225 125 Q320 112 415 125" fill="none" stroke="#E3B091" stroke-dasharray="3 3"/>
+          <path d="M228 228 Q320 240 412 228" fill="none" stroke="#E3B091" stroke-dasharray="3 3"/>
+          <path d="M245 270 Q320 318 395 270" fill="none" stroke="#E3B091" stroke-dasharray="3 3"/>
+        </svg>`,
+        pernas: `<svg viewBox="0 0 640 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="400" fill="#FFFFFF"/>
+          <text x="175" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#7D2E4F">PERNAS — FRENTE</text>
+          <text x="465" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#7D2E4F">PERNAS — VERSO</text>
+          <path d="M112 48 L238 48 L230 185 L220 365 L192 365 L182 210 L175 152 L168 210 L158 365 L130 365 L120 185 Z" fill="#FBF7F5" stroke="#7D2E4F" stroke-width="2"/>
+          <path d="M402 48 L528 48 L520 185 L510 365 L482 365 L472 210 L465 152 L458 210 L448 365 L420 365 L410 185 Z" fill="#FBF7F5" stroke="#7D2E4F" stroke-width="2"/>
+        </svg>`,
+        corporal: `<svg viewBox="0 0 640 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="400" fill="#FFFFFF"/>
+          <text x="175" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#7D2E4F">CORPORAL — FRENTE</text>
+          <text x="465" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#7D2E4F">CORPORAL — COSTAS / GLÚTEOS</text>
+          <circle cx="175" cy="60" r="22" fill="#FBF7F5" stroke="#7D2E4F" stroke-width="2"/>
+          <path d="M135 92 L215 92 L235 190 L218 195 L204 128 L206 205 L218 365 L192 365 L178 242 L172 242 L158 365 L132 365 L144 205 L146 128 L132 195 L115 190 Z" fill="#FBF7F5" stroke="#7D2E4F" stroke-width="2"/>
+          <circle cx="465" cy="60" r="22" fill="#FBF7F5" stroke="#7D2E4F" stroke-width="2"/>
+          <path d="M425 92 L505 92 L525 190 L508 195 L494 128 L496 205 L508 365 L482 365 L468 242 L462 242 L448 365 L422 365 L434 205 L436 128 L422 195 L405 190 Z" fill="#FBF7F5" stroke="#7D2E4F" stroke-width="2"/>
+          <path d="M436 196 Q450 220 465 206 Q480 220 494 196" fill="none" stroke="#C47D5B" stroke-width="1.6"/>
+        </svg>`
+      };
+
+      /* --------------------------------------------------------------------
+       * RENDERIZAÇÃO GERAL
+       * ------------------------------------------------------------------ */
+      function publishSnapshot() {
+        window.parent.postMessage({type:'encanto:snapshot', patients: state.patients.map(p=>({id:p.id,name:p.nome,control:p.controle,age:p.idade,phone:p.celular,kind:p.defaultFicha,signed:!!p.anamneseSig,packages:p.packages,sessions:p.sessions.length})), events:state.shEvents, audit:state.auditLog}, window.location.origin);
+      }
+      function renderAll() {
+        publishSnapshot();
+        $('loggedProfSelect').value = state.loggedProf;
+        $('shBadgeCount').textContent = state.shEvents.length;
+        renderHeader();
+        renderAnamnese();
+        renderAvaliacao();
+        renderSessoes();
+        renderMapasFotos();
+        renderAuditoria();
+        renderSocialHub();
+        renderClientView();
+      }
+
+      function renderHeader() {
+        const p = getPt();
+        $('patientSelector').innerHTML = state.patients.map((pt) => `<option value="${pt.id}" ${pt.id === p.id ? 'selected' : ''}>${pt.nome} (#${pt.controle})</option>`).join('');
+        $('patientAvatar').textContent = p.nome.split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase();
+
+        const pill = $('patientStatusPill');
+        if (p.anamneseSig) {
+          pill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          pill.textContent = ' Anamnese Assinada';
+        } else {
+          pill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200';
+          pill.textContent = '⏳ Anamnese Pendente';
+        }
+        $('patientMetaRow').innerHTML = `<span><strong>${p.idade} anos</strong></span><span>•</span><span>Controle #${p.controle}</span><span>•</span><span>CPF: ${p.cpf || '-'}</span><span>•</span><span class="text-emerald-700 font-semibold"> ${p.celular}</span>`;
+
+        // Tarjas automáticas de alerta médico
+        const alerts = new Set();
+        Object.keys(FICHAS).forEach((fk) => {
+          const map = p.answers[fk] || {};
+          FICHAS[fk].questions.forEach((q) => {
+            if (q.alert && map[q.k]?.v) alerts.add(map[q.k].d ? `${q.alert}: ${map[q.k].d}` : q.alert);
+          });
+        });
+        $('medicalAlertsContainer').innerHTML = alerts.size
+          ? [...alerts].map((a) => `<span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-rose-50 text-rose-800 border border-rose-200"> ${a}</span>`).join('')
+          : `<span class="px-3 py-1 rounded-xl text-xs font-semibold bg-pearl text-gray-500 border border-warmborder"> Nenhuma contraindicação crítica sinalizada</span>`;
+      }
+
+      function renderAnamnese() {
+        const p = getPt();
+        const fk = state.activeFicha;
+        const cfg = FICHAS[fk];
+
+        document.querySelectorAll('.ficha-tab').forEach((b) => {
+          const on = b.dataset.ficha === fk;
+          b.className = `ficha-tab luxury-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border ${on ? 'bg-plum-600 text-white border-plum-600 shadow-sm' : 'bg-white text-plum-700 border-warmborder hover:bg-plum-50'}`;
+        });
+
+        ['controle', 'nome', 'idade', 'nasc', 'cpf', 'profissao', 'estadoCivil', 'endereco', 'numero', 'bairro', 'cep', 'cidade', 'celular', 'email'].forEach((k) => {
+          if ($(`cad_${k}`)) $(`cad_${k}`).value = p[k] || '';
+        });
+
+        $('fichaTitleHeading').textContent = cfg.title;
+        $('anamneseTermSubtitle').textContent = cfg.termSub;
+
+        const ans = p.answers[fk] || {};
+        $('fichaQuestionsGrid').innerHTML = cfg.questions.map((q) => {
+          const cur = ans[q.k] || {};
+          const yes = cur.v === true, no = cur.v === false;
+          return `<div class="rounded-2xl border ${yes && q.alert ? 'border-rose-200 bg-rose-50/40' : 'border-warmborder bg-pearl/50'} p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-gray-800">${q.l}</span>
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" data-qk="${q.k}" data-qv="true" class="an-yn px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${yes ? 'bg-plum-600 text-white shadow' : 'bg-white border border-warmborder text-gray-600'}">SIM</button>
+                <button type="button" data-qk="${q.k}" data-qv="false" class="an-yn px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${no ? 'bg-emerald-600 text-white shadow' : 'bg-white border border-warmborder text-gray-600'}">NÃO</button>
+              </div>
+            </div>
+            ${q.det && yes ? `<input type="text" data-qd="${q.k}" value="${cur.d || ''}" placeholder="Qual / Quais?" class="an-det w-full rounded-xl border border-plum-200 bg-white px-3 py-1.5 text-xs" />` : ''}
+          </div>`;
+        }).join('');
+
+        $('fichaOpenFields').innerHTML = cfg.openFields.map((f) => `
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">${f.l}</label>
+            <input type="text" data-openk="${f.k}" value="${p.openFields[f.k] || ''}" class="an-open w-full rounded-xl border border-warmborder px-3.5 py-2 text-sm" />
+          </div>`).join('');
+
+        $('fichaDraEvalBlock').classList.toggle('hidden', !cfg.draEval.length);
+        $('fichaDraEvalGrid').innerHTML = cfg.draEval.map((d) => {
+          const cur = p.draEval[d.k] || {};
+          return `<div class="rounded-xl border border-warmborder p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">${d.l}</span>
+              <div class="flex gap-1">
+                <button type="button" data-dk="${d.k}" data-dv="true" class="dra-yn px-2.5 py-1 rounded-lg text-xs font-bold ${cur.v ? 'bg-plum-600 text-white' : 'bg-gray-100'}">SIM</button>
+                <button type="button" data-dk="${d.k}" data-dv="false" class="dra-yn px-2.5 py-1 rounded-lg text-xs font-bold ${cur.v === false ? 'bg-emerald-600 text-white' : 'bg-gray-100'}">NÃO</button>
+              </div>
+            </div>
+            <input type="text" data-dd="${d.k}" value="${cur.d || ''}" placeholder="Grau / Localização..." class="dra-det w-full rounded-lg border border-warmborder px-2.5 py-1 text-xs" />
+          </div>`;
+        }).join('');
+
+        if (p.anamneseSig) {
+          $('anamneseSavedSigBox').classList.remove('hidden');
+          $('anamneseSavedSigMeta').textContent = `Assinado em ${p.anamneseSig.date} · Registrado por ${p.anamneseSig.by}`;
+          $('anamneseSavedSigImg').src = p.anamneseSig.img;
+        } else {
+          $('anamneseSavedSigBox').classList.add('hidden');
+        }
+
+        $('fichaReturnsList').innerHTML = p.returns.length
+          ? p.returns.map((r) => `<div class="p-3 rounded-xl bg-pearl border border-warmborder text-xs"><p class="font-bold text-plum-700">${r.date} · ${r.user}</p><p class="mt-0.5">${r.text}</p></div>`).join('')
+          : `<p class="text-xs text-gray-400">Nenhuma atualização de retorno registrada.</p>`;
+      }
+
+      function renderAvaliacao() {
+        const p = getPt();
+        const isFacial = state.activeFicha === 'facial';
+        $('evalStandardBlock').classList.toggle('hidden', isFacial);
+        $('evalFacialBlock').classList.toggle('hidden', !isFacial);
+
+        $('eval_before').value = p.eval.before || 'NÃO';
+        $('eval_when').value = p.eval.when || '';
+        $('eval_text').value = p.eval.text || '';
+        $('eval_reeval').value = p.eval.reeval || '';
+        $('eval_others').value = p.eval.others || '';
+        $('eval_budget').value = p.eval.budget || '';
+        $('eval_facial_qty').value = p.eval.facialQty || '';
+
+        document.querySelectorAll('.facial-cb').forEach((cb) => {
+          cb.checked = (p.eval.facialChecks || []).includes(cb.value);
+        });
+
+        const termKey = $('termSelector').value;
+        $('termTextBox').innerHTML = `<p class="font-extrabold text-plum-800">${TERMS_LIBRARY[termKey].title}</p>${TERMS_LIBRARY[termKey].html}`;
+      }
+
+      function renderSessoes() {
+        const p = getPt();
+        const procOpts = Object.keys(PROCS).map((k) => `<option value="${k}">${PROCS[k]}</option>`).join('');
+        ['rs_proc', 'pkg_proc', 'abs_proc'].forEach((id) => { if ($(id)) $(id).innerHTML = procOpts; });
+
+        $('packagesGrid').innerHTML = Object.keys(PROCS).map((k) => {
+          const pk = p.packages[k] || { total: 0, done: 0 };
+          const rem = Math.max(0, pk.total - pk.done);
+          const pct = pk.total > 0 ? Math.min(100, Math.round((pk.done / pk.total) * 100)) : 0;
+          const warn = pk.total > 0 && rem <= 2;
+          return `<div class="luxury-card p-4 space-y-2 ${warn ? 'border-amber-300 bg-amber-50/40' : ''}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-plum-800">${PROCS[k]}</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg ${warn ? 'bg-amber-200 text-amber-950' : 'bg-plum-50 text-plum-700'}">Restam ${rem}</span>
+            </div>
+            <div class="w-full h-2 bg-pearl rounded-full overflow-hidden border border-warmborder"><div class="h-full bg-signature" style="width:${pct}%"></div></div>
+            <p class="text-[11px] text-gray-500">${pk.done} de ${pk.total} realizadas ${warn ? '·  Renovar' : ''}</p>
+          </div>`;
+        }).join('');
+
+        $('pkgNotesContainer').innerHTML = p.pkgNotes.length
+          ? p.pkgNotes.map((n) => `<div class="px-3 py-1.5 rounded-xl bg-pearl border border-warmborder"> ${n}</div>`).join('')
+          : `<p class="text-gray-400">Nenhum pacote registrado.</p>`;
+
+        $('sessionsCountPill').textContent = `${p.sessions.length} registros`;
+        $('sessionsTableBody').innerHTML = p.sessions.length
+          ? p.sessions.map((s) => {
+              const isAbs = s.status === 'Falta';
+              return `<tr class="${isAbs ? 'bg-amber-50/60' : 'hover:bg-plum-50/30'}">
+                <td class="py-2.5 px-3 font-bold whitespace-nowrap">${s.date}</td>
+                <td class="py-2.5 px-2 font-extrabold text-plum-700">${s.num}</td>
+                <td class="py-2.5 px-3 font-bold">${PROCS[s.proc] || s.proc}</td>
+                <td class="py-2.5 px-3">${s.region} <span class="text-gray-400">· ${s.param}</span></td>
+                <td class="py-2.5 px-3">${s.shots}</td>
+                <td class="py-2.5 px-3 text-[11px]">${s.lote}</td>
+                <td class="py-2.5 px-3">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isAbs ? 'bg-amber-200 text-amber-950' : s.status.includes('Devolvida') ? 'bg-blue-100 text-blue-800' : 'bg-emerald-50 text-emerald-700'}">${s.status}</span>
+                  ${isAbs ? `<button type="button" data-ret="${s.id}" class="btn-ret block mt-1 px-2 py-0.5 rounded-lg bg-plum-600 text-white text-[10px] font-bold">↩ Devolver (+1)</button>` : ''}
+                </td>
+                <td class="py-2 px-2 text-center">${s.sigProf ? `<img src="${s.sigProf}" class="h-7 mx-auto bg-white border rounded"/>` : '—'}</td>
+                <td class="py-2 px-2 text-center">${s.sigClient ? `<img src="${s.sigClient}" class="h-7 mx-auto bg-white border rounded"/>` : '—'}</td>
+              </tr>`;
+            }).join('')
+          : `<tr><td colspan="9" class="py-6 text-center text-gray-400">Nenhuma sessão registrada.</td></tr>`;
+
+        $('protocolTimeline').innerHTML = p.protocols.length
+          ? p.protocols.map((pr) => `<div class="p-3.5 rounded-2xl bg-pearl border border-warmborder text-xs sm:text-sm">
+              <div class="flex justify-between font-bold text-plum-700 text-[11px] mb-1"><span>DATA: ${pr.date}</span><span>PROFISSIONAL: ${pr.prof}</span></div>
+              <p class="text-gray-800"><strong>OBS:</strong> ${pr.obs}</p>
+            </div>`).join('')
+          : `<p class="text-xs text-gray-400">Sem evoluções no protocolo.</p>`;
+      }
+
+      function renderMapasFotos() {
+        const p = getPt();
+        $('mapSvgStage').innerHTML = MAPS_SVG[$('mapSelector').value];
+
+        $('savedMapsGrid').innerHTML = p.maps.length
+          ? p.maps.map((m) => `<div class="p-2.5 rounded-2xl border border-warmborder bg-pearl space-y-1.5">
+              <img src="${m.img}" class="w-full h-36 object-contain bg-white rounded-xl border border-warmborder"/>
+              <p class="text-xs font-extrabold text-plum-800">${m.label}</p>
+              <p class="text-[11px] text-gray-600">${m.meta}</p>
+              <p class="text-[10px] text-gray-400">${m.date} · ${m.user}</p>
+            </div>`).join('')
+          : `<p class="text-xs text-gray-400 col-span-full">Nenhum mapeamento salvo ainda.</p>`;
+
+        // Comparador Antes vs Depois
+        const before = p.photos.find((x) => x.phase === 'Antes');
+        const after = p.photos.find((x) => x.phase === 'Depois');
+        if (before && after) {
+          $('compareRangeWrap').classList.remove('hidden');
+          const pct = $('compareSliderInput').value;
+          $('compareSliderBox').innerHTML = `
+            <img src="${after.img}" class="absolute inset-0 w-full h-full object-cover" />
+            <div style="width:${pct}%" class="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-white shadow-lg">
+              <img src="${before.img}" class="w-full h-full object-cover max-w-none" style="width:100%" />
+            </div>
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-plum-700/85 text-white text-[10px] font-bold">ANTES</span>
+            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg bg-emerald-700/85 text-white text-[10px] font-bold">DEPOIS</span>`;
+        } else {
+          $('compareRangeWrap').classList.add('hidden');
+          $('compareSliderBox').textContent = 'Envie pelo menos 1 foto "Antes" e 1 foto "Depois" para ativar o comparador arrastável.';
+        }
+
+        const list = state.photoFilter === 'Todas' ? p.photos : p.photos.filter((x) => x.phase === state.photoFilter);
+        $('photosGrid').innerHTML = list.length
+          ? list.map((ph) => `<div class="rounded-2xl border border-warmborder bg-pearl overflow-hidden">
+              <img src="${ph.img}" class="w-full h-36 object-cover bg-white"/>
+              <div class="p-2.5 text-xs">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-plum-100 text-plum-800">${ph.phase}</span>
+                <p class="font-semibold text-gray-700 mt-1 truncate">${ph.caption || 'Sem legenda'}</p>
+                <p class="text-[10px] text-gray-400">${ph.date} · ${ph.user}</p>
+              </div>
+            </div>`).join('')
+          : `<p class="text-xs text-gray-400 col-span-full">Nenhuma foto neste filtro.</p>`;
+      }
+
+      function renderAuditoria() {
+        const q = ($('auditSearch').value || '').toLowerCase();
+        const mod = $('auditModuleFilter').value;
+        const rows = state.auditLog.filter((a) => (mod === 'Todos' || a.module === mod) && (a.action.toLowerCase().includes(q) || a.user.toLowerCase().includes(q)));
+        $('auditTableBody').innerHTML = rows.map((a) => `
+          <tr class="hover:bg-plum-50/40">
+            <td class="py-2.5 px-3 text-gray-500 whitespace-nowrap">${a.date}</td>
+            <td class="py-2.5 px-3 font-bold text-plum-800 whitespace-nowrap">${a.user}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-lg bg-plum-50 text-plum-700 font-bold">${a.module}</span></td>
+            <td class="py-2.5 px-3 text-gray-700">${a.action}</td>
+          </tr>`).join('');
+      }
+
+      function renderSocialHub() {
+        $('shTabJson').textContent = JSON.stringify(state.lastPayload, null, 2);
+        $('shDrawerJson').textContent = JSON.stringify(state.lastPayload, null, 2);
+        $('shDrawerWaList').innerHTML = state.shEvents.map((e) => `
+          <div class="bg-[#DCF8C6] rounded-2xl rounded-tr-none p-3 shadow-sm border border-emerald-200/70">
+            <p class="font-extrabold text-emerald-950">${e.title}</p>
+            <p class="whitespace-pre-line text-gray-800 mt-0.5">${e.text}</p>
+            <p class="text-[10px] text-gray-500 text-right mt-1">${e.time} </p>
+          </div>`).join('');
+        $('shDrawerAlerts').innerHTML = state.shAlerts.map((a) => `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold">${a}</div>`).join('');
+      }
+
+      function renderClientView() {
+        const fk = $('cl_ficha').value;
+        $('cl_questions').innerHTML = FICHAS[fk].questions.slice(0, 8).map((q) => `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-pearl border border-warmborder">
+            <span class="text-xs font-semibold">${q.l}</span>
+            <select data-clq="${q.k}" class="rounded-lg border border-plum-200 bg-white px-2.5 py-1 text-xs font-bold text-plum-800">
+              <option value="false">NÃO</option><option value="true">SIM</option>
+            </select>
+          </div>`).join('');
+      }
+
+      /* --------------------------------------------------------------------
+       * NAVEGAÇÃO & IMPRESSÃO A4
+       * ------------------------------------------------------------------ */
+      function setTab(t) {
+        state.activeTab = t;
+        document.querySelectorAll('.main-tab').forEach((b) => {
+          const on = b.dataset.tab === t;
+          b.className = `main-tab touch-lg px-2.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${on ? 'bg-plum-600 text-white shadow-sm' : 'text-gray-600 hover:bg-plum-50 hover:text-plum-800'}`;
+        });
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `panel-${t}`));
+        setTimeout(() => [anSigPad, termClientPad, termProfPad, mapPad].forEach((p) => p.resize()), 60);
+      }
+
+      function printA4(title, bodyHtml, sigClient, sigProf) {
+        const p = getPt();
+        $('printSheet').innerHTML = `
+          <div style="border-bottom:2px solid #7D2E4F;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h1 style="font-family:Cinzel,serif;font-size:18pt;color:#7D2E4F;margin:0;letter-spacing:2px;">ENCANTO ESTÉTICA ESPECIALIZADA</h1>
+              <p style="font-size:9pt;color:#666;margin:3px 0 0;">RT: Dra. Rafaella Beatriz · CRBM-1 48766 · Tatuapé • São Paulo</p>
+            </div>
+            <div style="text-align:right;font-size:9pt;color:#555;">Controle #${p.controle}<br/>Emitido em ${todayBR()}</div>
+          </div>
+          <h2 style="font-size:13pt;font-weight:800;color:#63203C;margin:0 0 12px;">${title}</h2>
+          <p style="margin:0 0 12px;"><strong>Paciente:</strong> ${p.nome} &nbsp;|&nbsp; <strong>CPF:</strong> ${p.cpf || '-'} &nbsp;|&nbsp; <strong>Celular:</strong> ${p.celular}</p>
+          <div style="margin-bottom:24px;">${bodyHtml}</div>
+          <div style="margin-top:36px;display:flex;justify-content:space-between;gap:28px;">
+            <div style="flex:1;text-align:center;">
+              ${sigClient ? `<img src="${sigClient}" style="height:50px;margin:0 auto 4px;"/>` : '<div style="height:50px;"></div>'}
+              <div style="border-top:1px solid #333;padding-top:5px;font-size:9.5pt;"><strong>${p.nome}</strong><br/>Assinatura do(a) Cliente</div>
+            </div>
+            <div style="flex:1;text-align:center;">
+              ${sigProf ? `<img src="${sigProf}" style="height:50px;margin:0 auto 4px;"/>` : '<div style="height:50px;"></div>'}
+              <div style="border-top:1px solid #333;padding-top:5px;font-size:9.5pt;"><strong>${state.loggedProf}</strong><br/>Profissional Responsável</div>
+            </div>
+          </div>`;
+        window.print();
+      }
+
+      /* --------------------------------------------------------------------
+       * EVENTOS
+       * ------------------------------------------------------------------ */
+      $('loggedProfSelect').addEventListener('change', (e) => { state.loggedProf = e.target.value; save(); toast(`Profissional ativa: ${state.loggedProf}`, 'info'); });
+      $('patientSelector').addEventListener('change', (e) => { state.activePatientId = e.target.value; state.activeFicha = getPt().defaultFicha || 'vasinhos'; save(); renderAll(); });
+      document.querySelectorAll('.main-tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+      document.querySelectorAll('.ficha-tab').forEach((b) => b.addEventListener('click', () => { state.activeFicha = b.dataset.ficha; renderAnamnese(); renderAvaliacao(); }));
+
+      $('btnModeClinic').addEventListener('click', () => {
+        $('clinicView').classList.remove('hidden'); $('clientView').classList.add('hidden'); $('profSelectWrap').classList.remove('hidden');
+        $('btnModeClinic').className = 'luxury-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-plum-600 text-white shadow-sm';
+        $('btnModeClient').className = 'luxury-btn px-3 py-1.5 rounded-lg text-xs font-bold text-plum-700 hover:bg-plum-100';
+      });
+      $('btnModeClient').addEventListener('click', () => {
+        $('clinicView').classList.add('hidden'); $('clientView').classList.remove('hidden'); $('profSelectWrap').classList.add('hidden');
+        $('btnModeClient').className = 'luxury-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-plum-600 text-white shadow-sm';
+        $('btnModeClinic').className = 'luxury-btn px-3 py-1.5 rounded-lg text-xs font-bold text-plum-700 hover:bg-plum-100';
+        setTimeout(() => clSigPad.resize(), 60);
+      });
+
+      $('btnSeniorMode').addEventListener('click', () => {
+        const on = document.documentElement.classList.toggle('senior-mode');
+        $('btnSeniorMode').setAttribute('aria-pressed', String(on));
+        toast(on ? 'Aa+ Modo Leitura Idoso ativado' : 'Modo de leitura padrão', 'info');
+      });
+
+      $('btnOpenSocialHub').addEventListener('click', () => { $('shBackdrop').classList.remove('hidden'); $('shDrawer').classList.remove('translate-x-full'); });
+      const closeSh = () => { $('shBackdrop').classList.add('hidden'); $('shDrawer').classList.add('translate-x-full'); };
+      $('btnCloseSh').addEventListener('click', closeSh); $('shBackdrop').addEventListener('click', closeSh);
+
+      const doCopyLink = () => {
+        copyText(`https://encantoestetica.socialhub.pro/anamnese?ficha=${state.activeFicha}&controle=${getPt().controle}`);
+        toast(' Link do WhatsApp copiado!');
+      };
+      $('btnCopyWaLink').addEventListener('click', doCopyLink);
+      $('btnCopyWaLinkClient').addEventListener('click', doCopyLink);
+
+      $('btnResetDemo').addEventListener('click', () => {
+        state = defaultState(); save(); renderAll(); setTab('anamnese');
+        toast('↺ Dados de demonstração restaurados!', 'info');
+      });
+
+      // Cadastro & Anamnese
+      $('btnSaveCadastro').addEventListener('click', () => {
+        const p = getPt();
+        ['controle', 'nome', 'idade', 'nasc', 'cpf', 'profissao', 'estadoCivil', 'endereco', 'numero', 'bairro', 'cep', 'cidade', 'celular', 'email'].forEach((k) => { p[k] = $(`cad_${k}`).value.trim(); });
+        logAudit('Anamnese', `Atualizou cadastro de ${p.nome}.`); renderAll(); toast(' Cadastro salvo!');
+      });
+
+      $('fichaQuestionsGrid').addEventListener('click', (e) => {
+        const b = e.target.closest('.an-yn'); if (!b) return;
+        const p = getPt(); if (!p.answers[state.activeFicha]) p.answers[state.activeFicha] = {};
+        const v = b.dataset.qv === 'true';
+        p.answers[state.activeFicha][b.dataset.qk] = { v, d: v ? (p.answers[state.activeFicha][b.dataset.qk]?.d || '') : '' };
+        save(); renderHeader(); renderAnamnese();
+      });
+      $('fichaQuestionsGrid').addEventListener('input', (e) => {
+        if (!e.target.classList.contains('an-det')) return;
+        getPt().answers[state.activeFicha][e.target.dataset.qd] = { v: true, d: e.target.value };
+        save(); renderHeader();
+      });
+      $('fichaOpenFields').addEventListener('input', (e) => {
+        if (!e.target.classList.contains('an-open')) return;
+        getPt().openFields[e.target.dataset.openk] = e.target.value; save();
+      });
+      $('fichaDraEvalGrid').addEventListener('click', (e) => {
+        const b = e.target.closest('.dra-yn'); if (!b) return;
+        const p = getPt(); p.draEval[b.dataset.dk] = { v: b.dataset.dv === 'true', d: p.draEval[b.dataset.dk]?.d || '' };
+        save(); renderAnamnese();
+      });
+      $('fichaDraEvalGrid').addEventListener('input', (e) => {
+        if (!e.target.classList.contains('dra-det')) return;
+        const p = getPt(); p.draEval[e.target.dataset.dd] = { v: p.draEval[e.target.dataset.dd]?.v || false, d: e.target.value }; save();
+      });
+
+      $('btnClearAnamneseSig').addEventListener('click', () => anSigPad.clear());
+      $('btnSaveAnamneseSig').addEventListener('click', () => {
+        if (anSigPad.isEmpty()) return toast('Desenhe a assinatura antes de salvar.', 'err');
+        const p = getPt();
+        p.anamneseSig = { img: anSigPad.toURL(), date: nowBR(), by: state.loggedProf };
+        state.shEvents.unshift({ time: 'Agora', title: ` Anamnese Assinada — ${p.nome}`, text: `Ficha ${state.activeFicha.toUpperCase()} assinada com sucesso e vinculada ao CRM.` });
+        state.lastPayload = { event: 'anamnese.signed', patient: p.nome, ficha: state.activeFicha, user: state.loggedProf };
+        logAudit('Anamnese', `Assinou ficha ${state.activeFicha} de ${p.nome}.`);
+        anSigPad.clear(); renderAll(); toast(' Anamnese assinada e sincronizada com a SocialHub!');
+      });
+
+      $('formFichaReturn').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const txt = $('inputFichaReturn').value.trim(); if (!txt) return;
+        getPt().returns.unshift({ date: nowBR(), user: state.loggedProf, text: txt });
+        $('inputFichaReturn').value = '';
+        logAudit('Anamnese', `Adicionou atualização de retorno para ${getPt().nome}.`);
+        renderAll(); toast(' Atualização registrada!');
+      });
+
+      // Avaliação, Orçamento & Termos
+      $('termSelector').addEventListener('change', renderAvaliacao);
+      const saveEvalData = () => {
+        const p = getPt();
+        p.eval = {
+          before: $('eval_before').value, when: $('eval_when').value, text: $('eval_text').value,
+          reeval: $('eval_reeval').value, others: $('eval_others').value, budget: $('eval_budget').value,
+          facialChecks: [...document.querySelectorAll('.facial-cb:checked')].map((c) => c.value),
+          facialQty: $('eval_facial_qty').value
+        };
+        save();
+      };
+      $('btnSaveEval').addEventListener('click', () => { saveEvalData(); logAudit('Avaliação', `Salvou avaliação/orçamento de ${getPt().nome}.`); renderAuditoria(); toast(' Avaliação salva!'); });
+      $('btnPrintBudget').addEventListener('click', () => {
+        saveEvalData(); const p = getPt();
+        const details = state.activeFicha === 'facial'
+          ? `<p><strong>Protocolos Faciais:</strong> ${(p.eval.facialChecks || []).join(', ') || '-'}</p><p><strong>Quantidades:</strong> ${p.eval.facialQty || '-'}</p>`
+          : `<p><strong>Avaliação:</strong> ${p.eval.text || '-'}</p><p><strong>Reavaliação:</strong> ${p.eval.reeval || '-'}</p>`;
+        logAudit('Avaliação', `Imprimiu orçamento A4 para ${p.nome}.`);
+        printA4('AVALIAÇÃO CLÍNICA & ORÇAMENTO', `${details}<div style="margin-top:14px;padding:12px;background:#FBF7F5;border:1px solid #EFE2DD;border-radius:10px;"><strong>Proposta / Investimento:</strong><br/>${p.eval.budget || '-'}</div>`, p.anamneseSig?.img, null);
+      });
+
+      $('btnClearTermClientSig').addEventListener('click', () => termClientPad.clear());
+      $('btnClearTermProfSig').addEventListener('click', () => termProfPad.clear());
+      $('btnSignTerm').addEventListener('click', () => {
+        if (termClientPad.isEmpty()) return toast('Colha a assinatura da cliente no termo.', 'err');
+        const tk = $('termSelector').value; const p = getPt();
+        if (tk === 'botox15') {
+          state.shAlerts.unshift(`⏰ Alerta 15 Dias Botox/Preenchedor: Lembrete automático agendado para ${p.nome} (prazo máximo de retoque gratuito).`);
+        }
+        state.shEvents.unshift({ time: 'Agora', title: ` Termo Assinado — ${p.nome}`, text: `${TERMS_LIBRARY[tk].title} assinado eletronicamente.` });
+        state.lastPayload = { event: 'term.signed', term: tk, patient: p.nome, user: state.loggedProf };
+        logAudit('Termos', `Colheu assinatura no termo "${TERMS_LIBRARY[tk].title}" de ${p.nome}.`);
+        renderAll(); toast(' Termo assinado digitalmente!');
+      });
+      $('btnPrintTerm').addEventListener('click', () => {
+        const tk = $('termSelector').value;
+        logAudit('Termos', `Imprimiu termo "${TERMS_LIBRARY[tk].title}" para ${getPt().nome}.`);
+        printA4(TERMS_LIBRARY[tk].title, TERMS_LIBRARY[tk].html, termClientPad.isEmpty() ? getPt().anamneseSig?.img : termClientPad.toURL(), termProfPad.isEmpty() ? null : termProfPad.toURL());
+      });
+
+      // Sessões, Pacotes, Faltas & Protocolo
+      $('btnOpenRealizado').addEventListener('click', () => { $('modalRealizado').classList.remove('hidden'); $('modalRealizado').classList.add('flex'); rsProfPad.clear(); rsClientPad.clear(); setTimeout(() => { rsProfPad.resize(); rsClientPad.resize(); }, 60); });
+      $('btnCloseRealizado').addEventListener('click', () => { $('modalRealizado').classList.add('hidden'); $('modalRealizado').classList.remove('flex'); });
+      $('btnClrRsProf').addEventListener('click', () => rsProfPad.clear());
+      $('btnClrRsClient').addEventListener('click', () => rsClientPad.clear());
+
+      $('btnConfirmRealizado').addEventListener('click', () => {
+        if (rsClientPad.isEmpty()) return toast('Peça a assinatura da cliente para confirmar a sessão.', 'err');
+        const p = getPt(); const proc = $('rs_proc').value;
+        p.packages[proc].done += 1;
+        if (p.packages[proc].done > p.packages[proc].total) p.packages[proc].total = p.packages[proc].done;
+        const num = p.packages[proc].done;
+        const rem = Math.max(0, p.packages[proc].total - p.packages[proc].done);
+        p.sessions.unshift({
+          id: 's' + Date.now(), date: todayBR(), num, proc,
+          region: $('rs_region').value.trim() || '-', param: $('rs_param').value.trim() || '-',
+          shots: $('rs_shots').value.trim() || '-', lote: `${$('rs_lote').value.trim() || '-'} · ${$('rs_val').value.trim() || ''}`,
+          status: 'Realizado', sigProf: rsProfPad.isEmpty() ? SAMPLE_SIG : rsProfPad.toURL(), sigClient: rsClientPad.toURL()
+        });
+        const days = proc === 'glicose' ? 7 : 15;
+        state.shEvents.unshift({ time: 'Agora', title: ` Sessão #${num} ${PROCS[proc]} — ${p.nome}`, text: `Confirmada com assinatura! Cuidados 24h enviados + lembrete de retorno programado em ${days} dias.` });
+        if (rem <= 2) state.shAlerts.unshift(` Radar Renovação: ${p.nome} restam ${rem} sessões de ${PROCS[proc]}!`);
+        state.lastPayload = { event: 'session.completed', patient: p.nome, procedure: PROCS[proc], session: num, remaining: rem, reminder_days: days };
+        logAudit('Sessões', `Registrou sessão #${num} de ${PROCS[proc]} (Realizado) para ${p.nome}.`);
+        $('modalRealizado').classList.add('hidden'); $('modalRealizado').classList.remove('flex');
+        renderAll(); toast(' Sessão registrada e disparada para a SocialHub!');
+      });
+
+      $('btnOpenAddPkg').addEventListener('click', () => { $('modalPkg').classList.remove('hidden'); $('modalPkg').classList.add('flex'); });
+      $('btnClosePkg').addEventListener('click', () => { $('modalPkg').classList.add('hidden'); $('modalPkg').classList.remove('flex'); });
+      $('formPkg').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p = getPt(); const proc = $('pkg_proc').value; const qty = Math.max(1, Number($('pkg_qty').value) || 1);
+        p.packages[proc].total += qty;
+        const note = `Pacote de ${qty} sessões de ${PROCS[proc]} adicionado no dia ${todayBR()} (${state.loggedProf})`;
+        p.pkgNotes.unshift(note);
+        logAudit('Sessões', `${p.nome}: ${note}`);
+        $('modalPkg').classList.add('hidden'); $('modalPkg').classList.remove('flex');
+        renderAll(); toast(` +${qty} sessões somadas!`);
+      });
+
+      $('btnOpenAbsence').addEventListener('click', () => { $('modalAbsence').classList.remove('hidden'); $('modalAbsence').classList.add('flex'); });
+      $('btnCloseAbs').addEventListener('click', () => { $('modalAbsence').classList.add('hidden'); $('modalAbsence').classList.remove('flex'); });
+      $('formAbs').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p = getPt(); const proc = $('abs_proc').value; const reason = $('abs_reason').value.trim();
+        p.packages[proc].done += 1;
+        p.sessions.unshift({ id: 'f' + Date.now(), date: todayBR(), num: p.packages[proc].done, proc, region: 'Falta', param: reason, shots: '-1', lote: '-', status: 'Falta', sigProf: null, sigClient: null });
+        logAudit('Sessões', `Registrou falta (-1 ${PROCS[proc]}) para ${p.nome}: ${reason}`);
+        $('abs_reason').value = ''; $('modalAbsence').classList.add('hidden'); $('modalAbsence').classList.remove('flex');
+        renderAll(); toast(' Falta descontada (-1 sessão).', 'info');
+      });
+
+      $('sessionsTableBody').addEventListener('click', (e) => {
+        const b = e.target.closest('.btn-ret'); if (!b) return;
+        const p = getPt(); const s = p.sessions.find((x) => x.id === b.dataset.ret);
+        if (!s || s.status !== 'Falta') return;
+        s.status = 'Falta (Devolvida)'; p.packages[s.proc].done = Math.max(0, p.packages[s.proc].done - 1);
+        p.pkgNotes.unshift(`Sessão devolvida (+1 ${PROCS[s.proc]}) em ${todayBR()} por ${state.loggedProf}`);
+        logAudit('Sessões', `Devolveu +1 sessão de ${PROCS[s.proc]} para ${p.nome}.`);
+        renderAll(); toast('↩ Sessão devolvida (+1) ao saldo!');
+      });
+
+      $('formProtocol').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const obs = $('inputProtocolObs').value.trim(); if (!obs) return;
+        getPt().protocols.unshift({ date: todayBR(), prof: state.loggedProf, obs });
+        $('inputProtocolObs').value = '';
+        logAudit('Sessões', `Adicionou evolução no Protocolo de ${getPt().nome}.`);
+        renderAll(); toast(' Evolução salva!');
+      });
+
+      // Mapas & Fotos
+      $('mapSelector').addEventListener('change', () => { mapPad.clear(); $('mapSvgStage').innerHTML = MAPS_SVG[$('mapSelector').value]; });
+      document.querySelectorAll('.map-color-btn').forEach((b) => b.addEventListener('click', () => {
+        mapPad.color = b.dataset.mapColor; mapPad.tool = 'pen';
+        document.querySelectorAll('.map-color-btn').forEach((x) => x.classList.remove('border-2', 'border-plum-600'));
+        b.classList.add('border-2', 'border-plum-600');
+      }));
+      const setMapTool = (t) => {
+        mapPad.tool = t;
+        [['btnToolPen', 'pen'], ['btnToolPin', 'pin'], ['btnToolEraser', 'eraser']].forEach(([id, k]) => {
+          $(id).className = `px-2.5 py-1.5 rounded-xl text-xs font-bold ${t === k ? 'bg-plum-600 text-white' : 'bg-white border border-warmborder text-gray-700'}`;
+        });
+      };
+      $('btnToolPen').addEventListener('click', () => setMapTool('pen'));
+      $('btnToolPin').addEventListener('click', () => setMapTool('pin'));
+      $('btnToolEraser').addEventListener('click', () => setMapTool('eraser'));
+      $('btnMapUndo').addEventListener('click', () => mapPad.undo());
+      $('btnMapClear').addEventListener('click', () => mapPad.clear());
+
+      $('btnSaveMap').addEventListener('click', () => {
+        const key = $('mapSelector').value;
+        const label = $('mapSelector').options[$('mapSelector').selectedIndex].text;
+        const blob = new Blob([MAPS_SVG[key]], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'); c.width = 640; c.height = 400;
+          const ctx = c.getContext('2d'); ctx.fillStyle = '#FFF'; ctx.fillRect(0, 0, 640, 400);
+          ctx.drawImage(img, 0, 0, 640, 400); ctx.drawImage($('mapDrawCanvas'), 0, 0, 640, 400);
+          URL.revokeObjectURL(url);
+          const meta = `Botox: ${$('map_botox').value || '-'} · Herus: ${$('map_herus').value || '-'} · ML: ${$('map_ml').value || '-'} · Lote: ${$('map_lote').value || '-'}`;
+          getPt().maps.unshift({ date: nowBR(), user: state.loggedProf, label, meta, img: c.toDataURL('image/png') });
+          mapPad.clear(); logAudit('Mapas', `Salvou ${label} para ${getPt().nome}.`);
+          renderAll(); toast(' Mapeamento salvo no prontuário!');
+        };
+        img.src = url;
+      });
+
+      $('formUploadPhoto').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const f = $('photoFile').files[0]; if (!f) return;
+        const rd = new FileReader();
+        rd.onload = (ev) => {
+          const im = new Image();
+          im.onload = () => {
+            const sc = Math.min(1, 900 / im.width);
+            const c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+            c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+            getPt().photos.unshift({ date: todayBR(), user: state.loggedProf, phase: $('photoPhase').value, caption: $('photoCaption').value.trim(), img: c.toDataURL('image/jpeg', 0.72) });
+            $('formUploadPhoto').reset(); logAudit('Fotos', `Subiu foto (${$('photoPhase').value}) para ${getPt().nome}.`);
+            renderAll(); toast(' Foto comprimida e salva!');
+          };
+          im.src = ev.target.result;
+        };
+        rd.readAsDataURL(f);
+      });
+
+      $('compareSliderInput').addEventListener('input', renderMapasFotos);
+      document.querySelectorAll('.pfilter-btn').forEach((b) => b.addEventListener('click', () => {
+        state.photoFilter = b.dataset.pfilter;
+        document.querySelectorAll('.pfilter-btn').forEach((x) => x.className = `pfilter-btn px-3 py-1 rounded-xl text-xs font-bold ${x.dataset.pfilter === state.photoFilter ? 'bg-plum-600 text-white' : 'bg-plum-50 text-plum-700'}`);
+        renderMapasFotos();
+      }));
+
+      // Auditoria & Export JSON
+      $('auditSearch').addEventListener('input', renderAuditoria);
+      $('auditModuleFilter').addEventListener('change', renderAuditoria);
+      $('btnExportJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(getPt(), null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `prontuario-${getPt().controle}.json`; a.click();
+        toast(' Backup JSON exportado!');
+      });
+
+      // Nova Paciente & Link Cliente
+      $('btnNewPatient').addEventListener('click', () => { $('modalNewPatient').classList.remove('hidden'); $('modalNewPatient').classList.add('flex'); });
+      $('btnCloseNP').addEventListener('click', () => { $('modalNewPatient').classList.add('hidden'); $('modalNewPatient').classList.remove('flex'); });
+      $('formNP').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = 'p' + Date.now(); const ctrl = String(11820 + state.patients.length);
+        const nome = $('np_nome').value.trim(); const df = $('np_ficha').value;
+        state.patients.push({
+          id, controle: ctrl, nome, idade: Number($('np_idade').value) || 40, nasc: '', cpf: '', profissao: '', estadoCivil: '', endereco: '', numero: '', bairro: '', cep: '', cidade: 'São Paulo', celular: $('np_cel').value.trim(), email: '',
+          defaultFicha: df, answers: { vasinhos: {}, facial: {}, corporal: {} }, openFields: {}, draEval: {}, anamneseSig: null, returns: [],
+          eval: { before: 'NÃO', when: '', text: '', reeval: '', others: '', budget: '', facialChecks: [], facialQty: '' },
+          packages: { laser: { total: 0, done: 0 }, glicose: { total: 0, done: 0 }, herus: { total: 0, done: 0 }, botox: { total: 0, done: 0 }, bioestimulador: { total: 0, done: 0 }, crio: { total: 0, done: 0 }, gluteos: { total: 0, done: 0 } },
+          pkgNotes: [], sessions: [], protocols: [], maps: [], photos: []
+        });
+        state.activePatientId = id; state.activeFicha = df;
+        $('formNP').reset(); $('modalNewPatient').classList.add('hidden'); $('modalNewPatient').classList.remove('flex');
+        logAudit('Anamnese', `Cadastrou nova paciente: ${nome} (#${ctrl}).`);
+        renderAll(); setTab('anamnese'); toast(` Prontuário de ${nome} criado!`);
+      });
+
+      $('cl_ficha').addEventListener('change', renderClientView);
+      $('btnClearClSig').addEventListener('click', () => clSigPad.clear());
+      $('btnSubmitClient').addEventListener('click', () => {
+        const nome = $('cl_nome').value.trim(), cel = $('cl_cel').value.trim();
+        if (!nome || !cel) return toast('Preencha nome e WhatsApp.', 'err');
+        if (clSigPad.isEmpty()) return toast('Assine com o dedo antes de enviar.', 'err');
+        const fk = $('cl_ficha').value; const ans = {};
+        document.querySelectorAll('[data-clq]').forEach((s) => { ans[s.dataset.clq] = { v: s.value === 'true', d: '' }; });
+        const id = 'p' + Date.now(); const ctrl = String(11820 + state.patients.length);
+        state.patients.push({
+          id, controle: ctrl, nome, idade: Number($('cl_idade').value) || 35, nasc: '', cpf: '', profissao: '', estadoCivil: '', endereco: '', numero: '', bairro: '', cep: '', cidade: 'São Paulo', celular: cel, email: '',
+          defaultFicha: fk, answers: { vasinhos: fk === 'vasinhos' ? ans : {}, facial: fk === 'facial' ? ans : {}, corporal: fk === 'corporal' ? ans : {} }, openFields: { estadoSaude: 'Preenchido pelo Link WhatsApp.' }, draEval: {},
+          anamneseSig: { img: clSigPad.toURL(), date: nowBR(), by: 'Link WhatsApp (Cliente)' }, returns: [],
+          eval: { before: 'NÃO', when: '', text: '', reeval: '', others: '', budget: '', facialChecks: [], facialQty: '' },
+          packages: { laser: { total: 0, done: 0 }, glicose: { total: 0, done: 0 }, herus: { total: 0, done: 0 }, botox: { total: 0, done: 0 }, bioestimulador: { total: 0, done: 0 }, crio: { total: 0, done: 0 }, gluteos: { total: 0, done: 0 } },
+          pkgNotes: [], sessions: [], protocols: [], maps: [], photos: []
+        });
+        state.activePatientId = id; state.activeFicha = fk;
+        logAudit('Anamnese', `Recebeu anamnese assinada via Link WhatsApp de ${nome}.`);
+        clSigPad.clear(); $('cl_nome').value = ''; $('cl_cel').value = '';
+        $('btnModeClinic').click(); renderAll(); setTab('anamnese');
+        toast(` Ficha de ${nome} recebida do WhatsApp!`);
+      });
+
+      window.addEventListener('message', (event) => {
+        if(event.source !== window.parent || event.origin !== window.location.origin || event.data?.type !== 'encanto:command') return;
+        const c = event.data;
+        if(c.patient && state.patients.some(p=>p.id===c.patient)){state.activePatientId=c.patient;state.activeFicha=getPt().defaultFicha;renderAll();}
+        if(c.tab && ['anamnese','avaliacao','sessoes','mapas','auditoria','socialhub'].includes(c.tab)) setTab(c.tab);
+        if(c.action==='novo') $('btnNewPatient').click();
+        if(c.action==='leitura') $('btnSeniorMode').click();
+        if(c.action==='cliente') $('btnModeClient').click();
+        if(c.action==='clinica') $('btnModeClinic').click();
+        publishSnapshot();
+      });
+      // Inicialização
+      renderAll();
+      setTab('anamnese');
+    })();
+  </script>
+</body>
+</html>

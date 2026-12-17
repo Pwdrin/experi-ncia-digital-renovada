@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { WorkspaceIntro } from '@/components/clinic-layout';
+export const Route=createFileRoute('/tratamentos')({head:()=>({meta:[{title:'Tratamentos e sessões | Encanto Digital'},{name:'description',content:'Acompanhe pacotes, sessões e protocolos de cada paciente.'},{property:'og:title',content:'Tratamentos | Encanto Digital'},{property:'og:description',content:'Evolução do cuidado, sessão a sessão.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:()=> <WorkspaceIntro title="Tratamentos e sessões" subtitle="Acompanhe cada etapa. Celebre cada evolução."/>});

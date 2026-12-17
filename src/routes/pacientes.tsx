@@ -1,0 +1,8 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { Plus, Search, Users, ArrowRight } from 'lucide-react';
+import { PatientTable, useClinic } from '@/components/clinic-layout';
+export const Route=createFileRoute('/pacientes')({
+ validateSearch:(s:Record<string,unknown>):{q?:string}=>typeof s['q']==='string'?{q:s['q']}:{},
+ head:()=>({meta:[{title:'Pacientes | Encanto Digital'},{name:'description',content:'Encontre pacientes e acesse o histórico completo do cuidado.'},{property:'og:title',content:'Pacientes | Encanto Digital'},{property:'og:description',content:'Pessoas no centro de cada atendimento.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Patients
+});
+function Patients(){const {q=''}=Route.useSearch();const navigate=Route.useNavigate();const {patients}=useClinic();return <><div className="page-heading"><div><div className="eyebrow"><span/> PESSOAS NO CENTRO</div><h1>Seus pacientes</h1><p>Conexões que começam no cuidado e continuam em cada encontro.</p></div><Link to="/" className="secondary-button">Ir para o atendimento <ArrowRight size={16}/></Link></div><section className="panel"><div className="panel-heading"><div><h2>Todos os pacientes <span className="badge">{patients.length}</span></h2><p>Encontre um paciente para continuar o atendimento.</p></div><div className="table-search"><Search size={16}/><input aria-label="Filtrar pacientes" placeholder="Nome, telefone ou controle..." value={q} onChange={e=>navigate({to:'.',search:{q:e.target.value},replace:true})}/></div></div><PatientTable query={q}/></section></>}

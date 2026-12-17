@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { WorkspaceIntro } from '@/components/clinic-layout';
+export const Route=createFileRoute('/auditoria')({head:()=>({meta:[{title:'Histórico de atividades | Encanto Digital'},{name:'description',content:'Consulte as atividades registradas no prontuário demonstrativo.'},{property:'og:title',content:'Auditoria | Encanto Digital'},{property:'og:description',content:'Clareza sobre cada atividade registrada.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:()=> <WorkspaceIntro title="Histórico de atividades" subtitle="Mais clareza sobre cada ação, em cada etapa do atendimento."/>});
